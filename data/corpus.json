@@ -1,0 +1,213 @@
+{
+  "version": "sherlock-canon-v1",
+  "chunking": {
+    "max_chars": 1800,
+    "overlap_chars": 240
+  },
+  "books": [
+    {
+      "book_id": "study-in-scarlet",
+      "gutenberg_id": 244,
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/244/pg244.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/A-Study-in-Scarlet_244/master/244.txt",
+      "source_sha256": "1f0e544b5cc4ae33b1fbe02350aba955c96316d012ba9d016c652cba8517397b",
+      "chapter_style": "chapter",
+      "content_type": "novel",
+      "expected_section_count": 14
+    },
+    {
+      "book_id": "sign-of-the-four",
+      "gutenberg_id": 2097,
+      "title": "The Sign of the Four",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2097/pg2097.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Sign-of-the-Four_2097/master/2097.txt",
+      "source_sha256": "7ec97bdf921e6dd0d24fac328ac62b0da67f3678eb0cd9c98c46808f92bddc1f",
+      "chapter_style": "chapter",
+      "content_type": "novel",
+      "expected_section_count": 12
+    },
+    {
+      "book_id": "adventures-of-sherlock-holmes",
+      "gutenberg_id": 1661,
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventures-of-Sherlock-Holmes_1661/master/1661.txt",
+      "source_sha256": "a447058b4af0f8bb0843b720674f4d6a6ae0833c749a184bdcec1a7705bf7ca6",
+      "chapter_style": "story",
+      "content_type": "short_story_collection",
+      "expected_section_count": 12
+    },
+    {
+      "book_id": "memoirs-of-sherlock-holmes",
+      "gutenberg_id": 834,
+      "title": "The Memoirs of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/834/pg834.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Memoirs-of-Sherlock-Holmes_834/master/834.txt",
+      "source_sha256": "9e08d00e21ebafc111fb2cf8f9cb37ef038f9662b23bdc95bb898b95a1559fce",
+      "chapter_style": "story",
+      "content_type": "short_story_collection",
+      "expected_section_count": 11
+    },
+    {
+      "book_id": "hound-of-the-baskervilles",
+      "gutenberg_id": 2852,
+      "title": "The Hound of the Baskervilles",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2852/pg2852.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Hound-of-the-Baskervilles_2852/master/2852.txt",
+      "source_sha256": "fdad925f7b4692626639edeb252b5389eb4ce76edebe8a9d91ef70b8ee11707e",
+      "chapter_style": "chapter",
+      "content_type": "novel",
+      "expected_section_count": 15
+    },
+    {
+      "book_id": "return-of-sherlock-holmes",
+      "gutenberg_id": 108,
+      "title": "The Return of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/108/pg108.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Return-of-Sherlock-Holmes_108/master/108.txt",
+      "source_sha256": "27068057229f8d113c1aff330d4842fad20388583656ca801ef6adf007f7b3c5",
+      "chapter_style": "story",
+      "content_type": "short_story_collection",
+      "expected_section_count": 13
+    },
+    {
+      "book_id": "valley-of-fear",
+      "gutenberg_id": 3776,
+      "title": "The Valley of Fear",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/3776/pg3776.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Valley-of-Fear_3776/master/3776.txt",
+      "source_sha256": "35da0015ba9463f0703c0a286cc9520f3811a89c19b4d576e27fa4f187d53101",
+      "chapter_style": "chapter",
+      "content_type": "novel",
+      "expected_section_count": 14
+    },
+    {
+      "book_id": "case-book-of-sherlock-holmes",
+      "gutenberg_id": 69700,
+      "title": "The Case-Book of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/69700/pg69700.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-case-book-of-Sherlock-Holmes_69700/master/69700-0.txt",
+      "source_sha256": "6881451bf94c317085f8471c9e43590e51ba2f6d27c0620c543e4b325e36fad8",
+      "chapter_style": "story",
+      "content_type": "short_story_collection",
+      "expected_section_count": 12
+    },
+    {
+      "book_id": "wisteria-lodge",
+      "gutenberg_id": 2343,
+      "title": "The Adventure of Wisteria Lodge",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2343/pg2343.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-Wisteria-Lodge_2343/master/2343.txt",
+      "source_sha256": "ff187e0f1b62cc4eac2df91880c04f06a813df3256c0466d5f4d632adebc9a5f",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "cardboard-box",
+      "gutenberg_id": 2344,
+      "title": "The Adventure of the Cardboard Box",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2344/pg2344.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-the-Cardboard-Box_2344/master/2344.txt",
+      "source_sha256": "d1959ff95efdfa73ea88b5fd6d40f8d084f3d449335863b1a5f6ae6d517c2826",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "red-circle",
+      "gutenberg_id": 2345,
+      "title": "The Adventure of the Red Circle",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2345/pg2345.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-the-Red-Circle_2345/master/2345.txt",
+      "source_sha256": "ab0f7326c0f53703febdc811686ffa54edae5a1b2457f7e346d9dc0d89a2a0af",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "bruce-partington-plans",
+      "gutenberg_id": 2346,
+      "title": "The Adventure of the Bruce-Partington Plans",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2346/pg2346.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-the-Bruce-Partington-Plans_2346/master/2346.txt",
+      "source_sha256": "08ea235710dafeac7b1c09e3d20bb147f9fe6b506dcea4b55409ccc5417ecab2",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "dying-detective",
+      "gutenberg_id": 2347,
+      "title": "The Adventure of the Dying Detective",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2347/pg2347.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-the-Dying-Detective_2347/master/2347.txt",
+      "source_sha256": "d6156f7f6d9da6983cb5daf0f6f935c09d7a01863b2f17aacc5b708010e4f083",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "lady-frances-carfax",
+      "gutenberg_id": 2348,
+      "title": "The Disappearance of Lady Frances Carfax",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2348/pg2348.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Disappearance-of-Lady-Frances-Carfax_2348/master/2348.txt",
+      "source_sha256": "50061b10d1d0b56cd61fda69e8530bc174c43c74eaf35bf8f1990ffcd3bf55b3",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "devils-foot",
+      "gutenberg_id": 2349,
+      "title": "The Adventure of the Devil's Foot",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2349/pg2349.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/The-Adventure-of-the-Devil-s-Foot_2349/master/2349.txt",
+      "source_sha256": "bd2d229ed141b0488a6540310518368864895a6f756232850c0fd6aa654efa34",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "his-last-bow",
+      "gutenberg_id": 2350,
+      "title": "His Last Bow",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/2350/pg2350.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/His-Last-Bow--An-Epilogue-of-Sherlock-Holmes_2350/master/2350.txt",
+      "source_sha256": "f9932b446f61d0424e97943e71e5da640db18b3a95b579fc5c26c5611dbf06f1",
+      "chapter_style": "whole",
+      "content_type": "individual_story",
+      "expected_section_count": 1
+    },
+    {
+      "book_id": "memories-and-adventures",
+      "gutenberg_id": 66991,
+      "title": "Memories and Adventures",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/cache/epub/66991/pg66991.txt",
+      "fallback_url": "https://raw.githubusercontent.com/GITenberg/Memories-and-Adventures_66991/master/66991-0.txt",
+      "source_sha256": "93ce0087bed2eaa9d4ef1b4c5711744070c1b0dc08608c3e25fc65aca08eb8c7",
+      "chapter_style": "whole",
+      "content_type": "biography",
+      "expected_section_count": 1
+    }
+  ]
+}
