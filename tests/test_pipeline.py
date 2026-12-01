@@ -3,9 +3,9 @@ import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
 
-from book_agent import tracing
-from book_agent.models import PassageEvidence
-from book_agent.pipeline import INSUFFICIENT_ANSWER, answer_question
+from project_221b import tracing
+from project_221b.models import PassageEvidence
+from project_221b.pipeline import INSUFFICIENT_ANSWER, answer_question
 
 
 def _passage(index: int, *, book_id: str = "study-in-scarlet") -> PassageEvidence:

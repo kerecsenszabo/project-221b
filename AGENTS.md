@@ -47,7 +47,7 @@ answer, distinguish fiction from Doyle's real-life autobiography, and return
 
 ## Repository Practice
 
-- Reusable application code belongs under `src/book_agent/`.
+- Reusable application code belongs under `src/project_221b/`.
 - Benchmarks, labels and result files belong under `evals/`.
 - Exploratory work belongs under `scratch/`.
 - Tests belong under `tests/`.
@@ -58,7 +58,7 @@ answer, distinguish fiction from Doyle's real-life autobiography, and return
 
 ```bash
 uv sync --locked
-uv run python -m book_agent.ingest --skip-download
+uv run python -m project_221b.ingest --skip-download
 uv run --group dev ruff check src
 ```
 

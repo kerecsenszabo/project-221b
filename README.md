@@ -38,13 +38,13 @@ uv sync --locked
 Download and index the 17 works listed in `data/corpus.json`:
 
 ```bash
-uv run sherlock-ai-ingest
+uv run project-221b-ingest
 ```
 
 Or rebuild from existing checksum-verified files under `data/books/`:
 
 ```bash
-uv run sherlock-ai-ingest --skip-download
+uv run project-221b-ingest --skip-download
 ```
 
 The generated index is written to `data/index/passages.sqlite3`.
@@ -52,13 +52,13 @@ The generated index is written to `data/index/passages.sqlite3`.
 ## Ask a cited question
 
 ```bash
-uv run python -m book_agent "Who is Sherlock Holmes?"
+uv run python -m project_221b "Who is Sherlock Holmes?"
 ```
 
 The equivalent installed command is:
 
 ```bash
-uv run sherlock-ai-ask "Who is Sherlock Holmes?"
+uv run project-221b-ask "Who is Sherlock Holmes?"
 ```
 
 The pipeline validates the request, retrieves the five highest-ranked passages,
@@ -74,13 +74,13 @@ fallback state and end-to-end latency.
 ## Retrieve passages
 
 ```bash
-uv run sherlock-ai-retrieve "Where did Holmes first meet Watson?" -k 5
+uv run project-221b-retrieve "Where did Holmes first meet Watson?" -k 5
 ```
 
 Restrict retrieval to a work:
 
 ```bash
-uv run sherlock-ai-retrieve \
+uv run project-221b-retrieve \
   "What does Doyle say about his early life?" \
   --book-id memories-and-adventures
 ```

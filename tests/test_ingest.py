@@ -1,5 +1,5 @@
-from book_agent.corpus import load_corpus
-from book_agent.ingest import clean_gutenberg_text, find_chapters
+from project_221b.corpus import load_corpus
+from project_221b.ingest import clean_gutenberg_text, find_chapters
 
 
 def test_clean_gutenberg_text_removes_legacy_header_and_footer() -> None:

@@ -518,7 +518,7 @@ wheels = [
 ]
 
 [[package]]
-name = "sherlock-ai"
+name = "project-221b"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

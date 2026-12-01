@@ -16,9 +16,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from book_agent.config import settings
-from book_agent.corpus import BookSpec, load_corpus
-from book_agent.ingest import (
+from project_221b.config import settings
+from project_221b.corpus import BookSpec, load_corpus
+from project_221b.ingest import (
     SCHEMA_VERSION,
     canonical_text_sha256,
     clean_gutenberg_text,

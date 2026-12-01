@@ -22,7 +22,7 @@ from .retrieval import embed_texts
 
 SCHEMA_VERSION = 2
 DEFAULT_BATCH_SIZE = 32
-USER_AGENT = "book-agent-corpus-ingester/0.1"
+USER_AGENT = "project-221b-corpus-ingester/0.1"
 
 START_MARKER = re.compile(
     r"^\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK\b.*?\*\*\*[ \t]*$",

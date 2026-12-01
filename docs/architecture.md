@@ -3,7 +3,7 @@
 ## Status and objective
 
 This document fixes the architecture of the first runnable baseline. It describes
-the boundary implemented in `src/book_agent/`; the answer pipeline has been run
+the boundary implemented in `src/project_221b/`; the answer pipeline has been run
 end to end, while the evaluation benchmark remains a later deliverable.
 
 The baseline is a local, single-pass dense retrieval and cited-answer pipeline. Its
@@ -67,7 +67,7 @@ refusal into an unhandled error.
 The expected command shape is:
 
 ```bash
-uv run python -m book_agent "Who is Mary Morstan?"
+uv run python -m project_221b "Who is Mary Morstan?"
 ```
 
 The CLI itself does not retrieve, generate or decide whether an answer is
@@ -247,15 +247,15 @@ silently accepts a changed source.
 
 The expected code layout follows the repository rules:
 
-- `src/book_agent/ingest.py`: manifest validation, checksums, cleaning, chunking
+- `src/project_221b/ingest.py`: manifest validation, checksums, cleaning, chunking
   and index construction;
-- `src/book_agent/retrieval.py`: Ollama embeddings and cosine similarity;
-- `src/book_agent/models.py`: request, evidence, response and trace contracts;
-- `src/book_agent/tracing.py`: SQLite trace persistence;
-- `src/book_agent/generation.py`: structured generation through local Ollama;
-- `src/book_agent/verification.py`: JSON and citation validation;
-- `src/book_agent/pipeline.py`: single-pass orchestration, refusal and tracing;
-- `src/book_agent/__main__.py`: the Python module command-line entry point;
+- `src/project_221b/retrieval.py`: Ollama embeddings and cosine similarity;
+- `src/project_221b/models.py`: request, evidence, response and trace contracts;
+- `src/project_221b/tracing.py`: SQLite trace persistence;
+- `src/project_221b/generation.py`: structured generation through local Ollama;
+- `src/project_221b/verification.py`: JSON and citation validation;
+- `src/project_221b/pipeline.py`: single-pass orchestration, refusal and tracing;
+- `src/project_221b/__main__.py`: the Python module command-line entry point;
 - `evals/`: benchmark questions, labels and comparable result files;
 - `tests/`: contract, citation, refusal and trace tests.
 

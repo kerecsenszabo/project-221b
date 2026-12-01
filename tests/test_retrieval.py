@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from book_agent import retrieval
+from project_221b import retrieval
 
 
 def _vector(*values: float) -> bytes:
