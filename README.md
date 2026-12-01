@@ -2,7 +2,7 @@
 
 A local, evidence-grounded knowledge engine for readers of Sherlock Holmes.
 Project 221B retrieves passages from a fixed collection of Arthur Conan Doyle
-texts and is being built to return cited answers or `insufficient_evidence`.
+texts and returns cited answers or `insufficient_evidence`.
 
 ## Current status
 
@@ -12,21 +12,24 @@ Implemented:
 - cleaning, chapter/story-aware chunking and SQLite indexing;
 - local `nomic-embed-text` embeddings through Ollama;
 - cosine-similarity passage retrieval with book and title filters;
+- structured answer generation with `granite4.2:3b` through Ollama;
+- deterministic citation and answer validation with controlled refusal;
+- SQLite request traces containing model, evidence, verification and latency;
 - tests and a corpus/index audit.
 
-The cited answer CLI and evaluation benchmark are not implemented yet. At
-present, `sherlock-ai-retrieve` returns supporting passages rather than a
-generated answer.
+The evaluation benchmark is not implemented yet.
 
 ## Prerequisites
 
 - Python 3.12
 - [`uv`](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com/) running locally
-- the `nomic-embed-text` model
+- the `nomic-embed-text` embedding model
+- the `granite4.2:3b` generation model
 
 ```bash
 ollama pull nomic-embed-text
+ollama pull granite4.2:3b
 uv sync --locked
 ```
 
@@ -45,6 +48,28 @@ uv run sherlock-ai-ingest --skip-download
 ```
 
 The generated index is written to `data/index/passages.sqlite3`.
+
+## Ask a cited question
+
+```bash
+uv run python -m book_agent "Who is Sherlock Holmes?"
+```
+
+The equivalent installed command is:
+
+```bash
+uv run sherlock-ai-ask "Who is Sherlock Holmes?"
+```
+
+The pipeline validates the request, retrieves the five highest-ranked passages,
+asks the local model for structured JSON, and verifies every citation against
+the retrieved set. Missing, malformed or invented citations produce a controlled
+`insufficient_evidence` response. Answered responses contain one to three
+verified source passages.
+
+Each request is recorded in `data/traces.sqlite3`, including the generation and
+embedding models, retrieved and cited passage IDs, verification outcome,
+fallback state and end-to-end latency.
 
 ## Retrieve passages
 

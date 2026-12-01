@@ -3,8 +3,8 @@
 ## Status and objective
 
 This document fixes the architecture of the first runnable baseline. It describes
-the target boundary for the current implementation in `src/book_agent/`; it does
-not claim that the CLI, answering pipeline or benchmark have already been run.
+the boundary implemented in `src/book_agent/`; the answer pipeline has been run
+end to end, while the evaluation benchmark remains a later deliverable.
 
 The baseline is a local, single-pass dense retrieval and cited-answer pipeline. Its
 job is to answer a general reader's question from a fixed Sherlock Holmes corpus,
@@ -67,7 +67,7 @@ refusal into an unhandled error.
 The expected command shape is:
 
 ```bash
-uv run python -m book_agent.ask "Who is Mary Morstan?"
+uv run python -m book_agent "Who is Mary Morstan?"
 ```
 
 The CLI itself does not retrieve, generate or decide whether an answer is
@@ -110,19 +110,15 @@ traffic.
 
 ### 4. Context selection
 
-Context selection turns the ranked candidates into a small evidence set suitable
-for a local model:
+The baseline retrieves the five highest-ranked candidates and supplies all five to
+the local model. Each supplied record retains its stable ID, source title, chapter
+or story name, source type and original passage text. The prompt labels evidence
+from *Memories and Adventures* as Doyle's autobiography and all other supplied
+works as Sherlock Holmes fiction.
 
-- remove duplicate or near-duplicate passages;
-- prefer the highest-scoring relevant passages;
-- select one to three passages when the question is answerable from them;
-- allow evidence from multiple stories for relationship and comparison questions;
-- retain source metadata and the original passage text;
-- keep fictional evidence distinguishable from *Memories and Adventures*.
-
-The selected passage IDs, not model-produced references, are the canonical
-citation targets. If no candidate passes the evidence threshold, the request
-skips generation and enters the refusal path.
+The retrieved passage IDs, not model-produced references, are the canonical
+citation targets. The model may cite at most three of the five IDs. If retrieval
+returns no candidates, the request skips generation and enters the refusal path.
 
 ### 5. Cited answer generation
 
@@ -256,8 +252,10 @@ The expected code layout follows the repository rules:
 - `src/book_agent/retrieval.py`: Ollama embeddings and cosine similarity;
 - `src/book_agent/models.py`: request, evidence, response and trace contracts;
 - `src/book_agent/tracing.py`: SQLite trace persistence;
-- `src/book_agent/ask.py`: CLI and the single-pass orchestration pipeline, once
-  implemented;
+- `src/book_agent/generation.py`: structured generation through local Ollama;
+- `src/book_agent/verification.py`: JSON and citation validation;
+- `src/book_agent/pipeline.py`: single-pass orchestration, refusal and tracing;
+- `src/book_agent/__main__.py`: the Python module command-line entry point;
 - `evals/`: benchmark questions, labels and comparable result files;
 - `tests/`: contract, citation, refusal and trace tests.
 
