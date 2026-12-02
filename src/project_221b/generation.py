@@ -10,6 +10,7 @@ import httpx
 
 from .config import settings
 from .models import GeneratedAnswer, PassageEvidence
+from .ollama import KEEP_ALIVE_SECONDS, temporary_model
 
 SYSTEM_PROMPT = """You are a knowledgeable Sherlock Holmes guide.
 
@@ -93,21 +94,22 @@ def generate_answer(
 
     model_name = model or settings.generation_model
     try:
-        response = httpx.post(
-            f"{settings.ollama_base_url}/api/generate",
-            json={
-                "model": model_name,
-                "system": SYSTEM_PROMPT,
-                "prompt": build_generation_prompt(question, passages),
-                "format": GeneratedAnswer.model_json_schema(),
-                "stream": False,
-                "keep_alive": 0,
-                "options": {"temperature": 0},
-            },
-            timeout=180,
-        )
-        response.raise_for_status()
-        payload: Any = response.json()
+        with temporary_model(model_name):
+            response = httpx.post(
+                f"{settings.ollama_base_url}/api/generate",
+                json={
+                    "model": model_name,
+                    "system": SYSTEM_PROMPT,
+                    "prompt": build_generation_prompt(question, passages),
+                    "format": GeneratedAnswer.model_json_schema(),
+                    "stream": False,
+                    "keep_alive": KEEP_ALIVE_SECONDS,
+                    "options": {"temperature": 0},
+                },
+                timeout=180,
+            )
+            response.raise_for_status()
+            payload: Any = response.json()
     except (httpx.HTTPError, ValueError) as exc:
         raise GenerationError(f"Ollama generation failed: {exc}") from exc
 

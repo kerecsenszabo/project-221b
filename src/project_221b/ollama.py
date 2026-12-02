@@ -30,16 +30,10 @@ def unload_model(model: str) -> None:
         pass
 
 
-def unload_models() -> None:
-    """Unload models used by one agent execution."""
-    for model in dict.fromkeys((settings.embedding_model, settings.generation_model)):
-        unload_model(model)
-
-
 @contextmanager
-def contained_models() -> Iterator[None]:
-    """Release Ollama model memory after an agent execution."""
+def temporary_model(model: str) -> Iterator[None]:
+    """Release an Ollama model as soon as one inference call completes."""
     try:
         yield
     finally:
-        unload_models()
+        unload_model(model)
