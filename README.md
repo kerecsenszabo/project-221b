@@ -52,10 +52,30 @@ The generated index is written to `data/index/passages.sqlite3`.
 ## Ask a cited question
 
 ```bash
-uv run python -m project_221b "Who is Sherlock Holmes?"
+uv run project-221b "Who is Sherlock Holmes?"
 ```
 
-The equivalent installed command is:
+The human-readable response shows the answer, a **Sources** section with the
+work, chapter or story, stable passage ID and a verbatim excerpt, relevant
+limitations, and compact retrieval/model metadata. The complete prompt and trace
+are not printed in this mode.
+
+For machine-readable output, including the complete structured trace:
+
+```bash
+uv run project-221b --json "Who is Sherlock Holmes?"
+```
+
+Run the five built-in demo cases:
+
+```bash
+uv run project-221b --demo
+```
+
+The demo covers a factual canon question, a character question, a question about
+Doyle's autobiography, a cross-story question, and a safe refusal. Use
+`uv run project-221b --demo --json` for the structured form. The legacy
+`project-221b-ask` and `python -m project_221b` entry points remain available.
 
 ```bash
 uv run project-221b-ask "Who is Sherlock Holmes?"

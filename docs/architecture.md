@@ -64,11 +64,18 @@ prints the structured response. It is the only user-facing entry point in the
 baseline. It must surface both answered and refused results without turning a
 refusal into an unhandled error.
 
-The expected command shape is:
+The command shape is:
 
 ```bash
-uv run python -m project_221b "Who is Mary Morstan?"
+uv run project-221b "Who is Mary Morstan?"
+uv run project-221b --json "Who is Mary Morstan?"
+uv run project-221b --demo
 ```
+
+Human-readable output presents the answer, cited work/chapter or story and
+bounded verbatim excerpts, limitations, and compact model/retrieval metadata.
+The complete structured trace is available only through `--json`. Demo mode runs
+the fixed five-case acceptance set, including one controlled refusal.
 
 The CLI itself does not retrieve, generate or decide whether an answer is
 supported.

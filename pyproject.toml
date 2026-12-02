@@ -13,6 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
+project-221b = "project_221b.__main__:main"
 project-221b-ingest = "project_221b.ingest:main"
 project-221b-retrieve = "project_221b.retrieval:main"
 project-221b-ask = "project_221b.__main__:main"
