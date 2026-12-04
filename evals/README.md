@@ -1,7 +1,11 @@
 # Project 221B benchmark
 
 `benchmark.json` contains 30 manually labelled cases for corpus version
-`sherlock-canon-v1`. It has exactly the requested category mix:
+`sherlock-canon-v1`. Benchmark version `1.3` completed an evidence audit that
+corrected unsupported premises, strengthened weak quotations and made questions
+ask for the specific facts supported by their labelled evidence. Case IDs and
+the category distribution remain stable. It has exactly the requested category
+mix:
 
 | Category | Cases |
 | --- | ---: |
@@ -48,3 +52,54 @@ for information outside the fixed corpus or facts the corpus does not establish.
 5. Keep `corpus_version` aligned with `data/corpus.json`. If a pinned source
    changes, follow the corpus rules: verify the source/checksum and update the
    corpus version and benchmark intentionally.
+
+## Running and scoring
+
+The benchmark validates the schema, work IDs and exact source quotations before
+calling the answer pipeline. Run it with:
+
+```bash
+uv run project-221b-eval --output evals/results-baseline.json
+```
+
+The result file records each answer, citation and failure type. Aggregate metrics
+are kept separate so they answer different questions:
+
+- **status accuracy** checks whether the pipeline answered or refused as labelled;
+- **answerable answer rate** measures how often supported questions were answered;
+- **refusal accuracy** protects the four out-of-corpus cases;
+- **gold evidence case rate** checks whether a retrieved passage contains one of
+  the labelled quotations;
+- **citation gold case rate** applies the same check to passages cited in the
+  final response;
+- **latency** provides a practical baseline for later iterations.
+
+Gold evidence matching normalizes line wrapping for index passages but preserves
+word order and punctuation. Label validation still checks every benchmark quote
+as an exact substring of the corresponding raw local source.
+
+## Baseline and iteration
+
+The original dense-retrieval and one-shot generation pipeline was evaluated
+against benchmark 1.3. It was then re-run after two focused changes:
+
+- hybrid dense/BM25 retrieval, reciprocal-rank fusion, section hints and exact
+  phrase matching;
+- generic JSON output with Ollama thinking disabled, which prevents the local
+  `granite4.2:3b` model from returning empty structured answers or leaking its
+  reasoning into the response.
+
+| Metric | Baseline | Iteration | Change |
+| --- | ---: | ---: | ---: |
+| Expected status matches | 9/30 | 21/30 | +12 |
+| Status accuracy | 30.0% | 70.0% | +40.0 pp |
+| Answerable answer rate | 19.2% | 65.4% | +46.2 pp |
+| Refusal accuracy | 100.0% | 100.0% | 0.0 pp |
+| Gold evidence retrieved | 38.5% | 57.7% | +19.2 pp |
+| Gold evidence cited | 15.4% | 46.2% | +30.8 pp |
+| Average latency | 10.1 s | 15.1 s | +5.0 s |
+
+The full per-case outputs are in `results-v1.3-baseline.json` and
+`results-v1.3-iteration.json`. Status and gold-evidence metrics are automatic;
+they do not establish that every prose answer is semantically correct. Manual
+review remains part of the evaluation.

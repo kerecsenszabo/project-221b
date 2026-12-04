@@ -42,6 +42,8 @@ def test_generation_releases_model_after_call(monkeypatch: pytest.MonkeyPatch) -
     generation_request = calls[0]["json"]
     assert isinstance(generation_request, dict)
     assert generation_request["model"] == "test-model"
+    assert generation_request["format"] == "json"
+    assert generation_request["think"] is False
     assert generation_request["keep_alive"] == 0
     unload_request = calls[1]["json"]
     assert isinstance(unload_request, dict)

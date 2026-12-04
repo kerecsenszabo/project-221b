@@ -17,6 +17,7 @@ from .tracing import record_trace
 from .verification import VerificationError, verify_answer
 
 RETRIEVAL_LIMIT = 5
+RETRIEVAL_METHOD = "dense_bm25_rrf_with_exact_hints"
 INSUFFICIENT_ANSWER = (
     "I could not find enough verified evidence in the corpus to answer that "
     "question."
@@ -49,7 +50,7 @@ def _refusal(
         embedding_model=runtime.embedding_model,
         llm_used=llm_used,
         fallback_used=fallback_used,
-        retrieval_method="dense_cosine_similarity_top_5",
+        retrieval_method=RETRIEVAL_METHOD,
         retrieved_passages=list(retrieved_ids),
         cited_passages=[],
         verification=verification,
@@ -240,7 +241,7 @@ def answer_question(
         embedding_model=runtime.embedding_model,
         llm_used=True,
         fallback_used=False,
-        retrieval_method="dense_cosine_similarity_top_5",
+        retrieval_method=RETRIEVAL_METHOD,
         retrieved_passages=retrieved_ids,
         cited_passages=cited_ids,
         verification="passed",

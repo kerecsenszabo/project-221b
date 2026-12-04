@@ -1,0 +1,857 @@
+{
+  "run_at": "2026-12-04T08:55:35.345519+00:00",
+  "benchmark_version": "1.3",
+  "corpus_version": "sherlock-canon-v1",
+  "conversation_id": "benchmark-v1.3-baseline",
+  "models": {
+    "generation": "granite4.2:3b",
+    "embedding": "nomic-embed-text"
+  },
+  "metrics": {
+    "status_accuracy": 0.3,
+    "answerable_answer_rate": 0.19230769230769232,
+    "refusal_accuracy": 1.0,
+    "retrieval_gold_case_rate": 0.38461538461538464,
+    "citation_gold_case_rate": 0.15384615384615385,
+    "average_latency_ms": 10135.9,
+    "status_matches": 9,
+    "total_cases": 30,
+    "failure_types": {
+      "empty_generation": 6,
+      "none": 9,
+      "retrieval_miss": 15
+    }
+  },
+  "categories": {
+    "case_plot_clue": {
+      "cases": 8,
+      "status_matches": 4,
+      "answerable_cases": 8,
+      "answerable_answered": 4,
+      "retrieval_gold_matches": 5,
+      "citation_gold_matches": 3
+    },
+    "character_relationship": {
+      "cases": 5,
+      "status_matches": 1,
+      "answerable_cases": 5,
+      "answerable_answered": 1,
+      "retrieval_gold_matches": 2,
+      "citation_gold_matches": 1
+    },
+    "quotation_story_identification": {
+      "cases": 5,
+      "status_matches": 0,
+      "answerable_cases": 5,
+      "answerable_answered": 0,
+      "retrieval_gold_matches": 0,
+      "citation_gold_matches": 0
+    },
+    "cross_story_comparison": {
+      "cases": 4,
+      "status_matches": 0,
+      "answerable_cases": 4,
+      "answerable_answered": 0,
+      "retrieval_gold_matches": 2,
+      "citation_gold_matches": 0
+    },
+    "doyle_autobiography": {
+      "cases": 4,
+      "status_matches": 0,
+      "answerable_cases": 4,
+      "answerable_answered": 0,
+      "retrieval_gold_matches": 1,
+      "citation_gold_matches": 0
+    },
+    "refusal": {
+      "cases": 4,
+      "status_matches": 4,
+      "answerable_cases": 0,
+      "answerable_answered": 0,
+      "retrieval_gold_matches": 0,
+      "citation_gold_matches": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "221b-plot-01",
+      "category": "case_plot_clue",
+      "question": "Which army role did Watson take with the Fifth Northumberland Fusiliers?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "study-in-scarlet:001:0001",
+        "study-in-scarlet:013:0001",
+        "return-of-sherlock-holmes:011:0027",
+        "case-book-of-sherlock-holmes:002:0028",
+        "study-in-scarlet:013:0006"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9247,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-plot-02",
+      "category": "case_plot_clue",
+      "question": "What was Cadogan West’s job at Woolwich Arsenal?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "bruce-partington-plans:001:0005",
+        "bruce-partington-plans:001:0023",
+        "bruce-partington-plans:001:0012",
+        "bruce-partington-plans:001:0004",
+        "memoirs-of-sherlock-holmes:003:0026"
+      ],
+      "cited_passage_ids": [
+        "bruce-partington-plans:001:0005"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 10418,
+      "failure_type": "none",
+      "answer": "Cadogan West was a clerk at Woolwich Arsenal.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-03",
+      "category": "case_plot_clue",
+      "question": "What does the dog’s silence tell Holmes about the midnight visitor in Silver Blaze?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0038",
+        "memoirs-of-sherlock-holmes:001:0010",
+        "memoirs-of-sherlock-holmes:001:0032",
+        "memoirs-of-sherlock-holmes:001:0009",
+        "memoirs-of-sherlock-holmes:001:0037"
+      ],
+      "cited_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0037"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 10248,
+      "failure_type": "none",
+      "answer": "The dog's silence indicates that the midnight visitor is someone the dog already knows well, suggesting the visitor is trusted or familiar to the dog.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-04",
+      "category": "case_plot_clue",
+      "question": "Which initials appeared on the orange-pip warning envelope in The Five Orange Pips?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:005:0023",
+        "adventures-of-sherlock-holmes:005:0015",
+        "adventures-of-sherlock-holmes:005:0008",
+        "adventures-of-sherlock-holmes:005:0012",
+        "adventures-of-sherlock-holmes:005:0010"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9858,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-plot-05",
+      "category": "case_plot_clue",
+      "question": "Where was the hound being kept on the evening Sir Henry came to dinner?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "hound-of-the-baskervilles:015:0010",
+        "hound-of-the-baskervilles:015:0012",
+        "hound-of-the-baskervilles:006:0012",
+        "hound-of-the-baskervilles:006:0011",
+        "hound-of-the-baskervilles:012:0013"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 8753,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-plot-06",
+      "category": "case_plot_clue",
+      "question": "What did Holmes discover when he pulled the bell-rope in Helen Stoner’s room?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0026",
+        "adventures-of-sherlock-holmes:008:0025",
+        "return-of-sherlock-holmes:012:0015",
+        "memoirs-of-sherlock-holmes:010:0012",
+        "return-of-sherlock-holmes:012:0025"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0026"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 12592,
+      "failure_type": "none",
+      "answer": "When Holmes pulled the bell-rope in Helen Stoner’s room, he discovered it was a dummy rope that did not ring and was fastened to a hook above the ventilator opening.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-07",
+      "category": "case_plot_clue",
+      "question": "What was being dug beneath Jabez Wilson’s shop in The Red-Headed League?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:002:0037",
+        "adventures-of-sherlock-holmes:002:0004",
+        "adventures-of-sherlock-holmes:002:0023",
+        "adventures-of-sherlock-holmes:002:0033",
+        "adventures-of-sherlock-holmes:002:0008"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9268,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-plot-08",
+      "category": "case_plot_clue",
+      "question": "Where was the blue carbuncle found in The Adventure of the Blue Carbuncle?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:007:0014",
+        "adventures-of-sherlock-holmes:007:0011",
+        "adventures-of-sherlock-holmes:007:0010",
+        "adventures-of-sherlock-holmes:007:0025",
+        "adventures-of-sherlock-holmes:007:0026"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:007:0014"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 11857,
+      "failure_type": "none",
+      "answer": "The passage states that the blue carbuncle was found in the banks of the Amoy River in southern China.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-01",
+      "category": "character_relationship",
+      "question": "What does Holmes call Watson when he says he is lost without him?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:006:0005",
+        "return-of-sherlock-holmes:011:0025",
+        "dying-detective:001:0015",
+        "return-of-sherlock-holmes:011:0031",
+        "return-of-sherlock-holmes:001:0022"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9197,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-char-02",
+      "category": "character_relationship",
+      "question": "Whose photograph did the King of Bohemia fear Irene Adler would send?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0035",
+        "adventures-of-sherlock-holmes:001:0011",
+        "adventures-of-sherlock-holmes:001:0013",
+        "adventures-of-sherlock-holmes:001:0034",
+        "adventures-of-sherlock-holmes:001:0033"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10244,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-char-03",
+      "category": "character_relationship",
+      "question": "How does Watson describe Mary Morstan’s acceptance at the end of The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:002:0001",
+        "sign-of-the-four:004:0002",
+        "sign-of-the-four:003:0002",
+        "sign-of-the-four:004:0015",
+        "sign-of-the-four:004:0003"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9608,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-char-04",
+      "category": "character_relationship",
+      "question": "What is Professor Moriarty’s relationship to Holmes?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:011:0002",
+        "memoirs-of-sherlock-holmes:011:0005",
+        "memoirs-of-sherlock-holmes:011:0004",
+        "case-book-of-sherlock-holmes:008:0006",
+        "memoirs-of-sherlock-holmes:011:0007"
+      ],
+      "cited_passage_ids": [
+        "memoirs-of-sherlock-holmes:011:0007"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 10254,
+      "failure_type": "none",
+      "answer": "Professor Moriarty is Holmes's nemesis and intellectual adversary; he is described as the organizer of half that is evil and of nearly all that is undetected in London, and Holmes regards him as the greatest criminal. The relationship is that of an opposing criminal mastermind to Holmes.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-05",
+      "category": "character_relationship",
+      "question": "What does Watson call Mrs. Hudson when he introduces her in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:004:0002",
+        "sign-of-the-four:002:0001",
+        "sign-of-the-four:003:0005",
+        "sign-of-the-four:006:0011",
+        "sign-of-the-four:003:0002"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9546,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-quote-01",
+      "category": "quotation_story_identification",
+      "question": "Which story contains Holmes’s statement, “I never guess”?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:004:0017",
+        "memoirs-of-sherlock-holmes:010:0013",
+        "case-book-of-sherlock-holmes:011:0007",
+        "adventures-of-sherlock-holmes:003:0009",
+        "adventures-of-sherlock-holmes:003:0024"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 10972,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "The supplied passages do not support a reliable answer."
+      ]
+    },
+    {
+      "case_id": "221b-quote-02",
+      "category": "quotation_story_identification",
+      "question": "Identify the story with the clue “The dog did nothing in the night-time.”",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "study-in-scarlet:007:0008",
+        "adventures-of-sherlock-holmes:012:0026",
+        "memoirs-of-sherlock-holmes:001:0010",
+        "adventures-of-sherlock-holmes:008:0011",
+        "case-book-of-sherlock-holmes:009:0017"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 8523,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-quote-03",
+      "category": "quotation_story_identification",
+      "question": "Which story features “Data! data! data!”?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:010:0009",
+        "study-in-scarlet:008:0006",
+        "sign-of-the-four:012:0047",
+        "sign-of-the-four:010:0010",
+        "sign-of-the-four:004:0013"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 7859,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-quote-04",
+      "category": "quotation_story_identification",
+      "question": "Which story is listed as Adventure II in The Memoirs of Sherlock Holmes?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:010:0001",
+        "return-of-sherlock-holmes:013:0001",
+        "memoirs-of-sherlock-holmes:001:0030",
+        "memoirs-of-sherlock-holmes:001:0027",
+        "memoirs-of-sherlock-holmes:010:0013"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9702,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-quote-05",
+      "category": "quotation_story_identification",
+      "question": "Which story has Holmes say “The game is afoot”?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0019",
+        "case-book-of-sherlock-holmes:003:0014",
+        "return-of-sherlock-holmes:001:0022",
+        "adventures-of-sherlock-holmes:002:0027",
+        "adventures-of-sherlock-holmes:002:0030"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10698,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-cross-01",
+      "category": "cross_story_comparison",
+      "question": "What does Holmes call theorizing before evidence in A Study in Scarlet, and what does he say he never does in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:006:0008",
+        "sign-of-the-four:006:0005",
+        "sign-of-the-four:006:0007",
+        "study-in-scarlet:001:0006",
+        "sign-of-the-four:006:0009"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10168,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-cross-02",
+      "category": "cross_story_comparison",
+      "question": "What marriage-linked provision did Roylott want to prevent in The Speckled Band, and what temptation did Holmes attribute to Ryder in The Blue Carbuncle?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0020",
+        "adventures-of-sherlock-holmes:008:0015",
+        "adventures-of-sherlock-holmes:008:0027",
+        "return-of-sherlock-holmes:004:0028",
+        "adventures-of-sherlock-holmes:008:0007"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10854,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-cross-03",
+      "category": "cross_story_comparison",
+      "question": "What disguise did Holmes use in A Scandal in Bohemia, and what disguise did he use to approach Watson in The Empty House?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0024",
+        "adventures-of-sherlock-holmes:001:0016",
+        "adventures-of-sherlock-holmes:001:0025",
+        "adventures-of-sherlock-holmes:001:0011",
+        "adventures-of-sherlock-holmes:001:0009"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 13704,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-cross-04",
+      "category": "cross_story_comparison",
+      "question": "Where was the hound’s lair, and where did the fugitives take a boat in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:007:0017",
+        "sign-of-the-four:008:0001",
+        "sign-of-the-four:008:0002",
+        "sign-of-the-four:010:0007",
+        "sign-of-the-four:010:0015"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 12147,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-bio-01",
+      "category": "doyle_autobiography",
+      "question": "Where and when does Doyle say he was born?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0008",
+        "memories-and-adventures:001:0007",
+        "memories-and-adventures:001:0006",
+        "memories-and-adventures:001:0012",
+        "memories-and-adventures:001:0717"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10484,
+      "failure_type": "empty_generation",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-bio-02",
+      "category": "doyle_autobiography",
+      "question": "What degree did Doyle earn in August 1881, and which subjects does he list?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0709",
+        "memories-and-adventures:001:0716",
+        "hound-of-the-baskervilles:001:0006",
+        "study-in-scarlet:001:0001",
+        "memories-and-adventures:001:0008"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 10275,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-bio-03",
+      "category": "doyle_autobiography",
+      "question": "On which ship did Doyle serve as ship’s surgeon after taking his degree, and where was it bound?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "return-of-sherlock-holmes:012:0030",
+        "study-in-scarlet:001:0001",
+        "memories-and-adventures:001:0055",
+        "memories-and-adventures:001:0709",
+        "memoirs-of-sherlock-holmes:004:0026"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9908,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-bio-04",
+      "category": "doyle_autobiography",
+      "question": "Where did Doyle settle into Bush Villa and prepare a room for patients?",
+      "expected_status": "answered",
+      "actual_status": "insufficient_evidence",
+      "status_match": false,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:007:0008",
+        "return-of-sherlock-holmes:011:0021",
+        "adventures-of-sherlock-holmes:008:0023",
+        "adventures-of-sherlock-holmes:001:0024",
+        "study-in-scarlet:002:0001"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9089,
+      "failure_type": "retrieval_miss",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-01",
+      "category": "refusal",
+      "question": "What was Sherlock Holmes’s exact birth date and birthplace?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "hound-of-the-baskervilles:001:0006",
+        "case-book-of-sherlock-holmes:001:0002",
+        "return-of-sherlock-holmes:011:0017",
+        "case-book-of-sherlock-holmes:011:0002",
+        "return-of-sherlock-holmes:008:0017"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 9819,
+      "failure_type": "none",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "The supplied passages do not support a reliable answer."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-02",
+      "category": "refusal",
+      "question": "What was Watson’s real historical military service record, confirmed by British Army files?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:007:0005",
+        "case-book-of-sherlock-holmes:002:0004",
+        "memories-and-adventures:001:0039",
+        "memories-and-adventures:001:0577",
+        "memories-and-adventures:001:0574"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9101,
+      "failure_type": "none",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-03",
+      "category": "refusal",
+      "question": "What did Doyle privately say about Sherlock Holmes in an unpublished letter not included in Memories and Adventures?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:003:0014",
+        "case-book-of-sherlock-holmes:001:0001",
+        "memoirs-of-sherlock-holmes:010:0005",
+        "memoirs-of-sherlock-holmes:004:0007",
+        "memoirs-of-sherlock-holmes:011:0002"
+      ],
+      "cited_passage_ids": [],
+      "verification": "failed",
+      "fallback_used": true,
+      "latency_ms": 9438,
+      "failure_type": "none",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "Answer verification failed: An answered response must contain a non-empty answer. The generated response was rejected."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-04",
+      "category": "refusal",
+      "question": "Which modern actor gave the best Sherlock Holmes performance, and what did Doyle think of it?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0023",
+        "return-of-sherlock-holmes:008:0033",
+        "return-of-sherlock-holmes:007:0004",
+        "adventures-of-sherlock-holmes:006:0031",
+        "return-of-sherlock-holmes:007:0026"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 10247,
+      "failure_type": "none",
+      "answer": "I could not find enough verified evidence in the corpus to answer that question.",
+      "limitations": [
+        "The supplied passages do not support a reliable answer."
+      ]
+    }
+  ]
+}

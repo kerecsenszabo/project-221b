@@ -82,19 +82,20 @@ fixed corpus cannot answer it and return `insufficient_evidence`.
 
 ## Baseline
 
-The baseline is one pass through a local dense retrieval pipeline:
+The baseline is one pass through a local hybrid retrieval pipeline:
 
 1. Embed the question with
    `ollama/nomic-embed-text:latest`.
-2. Search the local SQLite passage index by cosine similarity.
+2. Search the local SQLite passage index with dense and BM25 rankings, then fuse
+   them and apply exact section or phrase hints.
 3. Select a small context of relevant passages.
 4. Ask `ollama/granite4.2:3b` to write a concise answer using only those passages.
 5. Verify the answer and its citations in application code.
 6. Return the answer or refuse with `insufficient_evidence`.
 
-No tool loop, query expansion or autonomous follow-up retrieval is part of the
-baseline. Those can be considered only after the cited answering baseline has
-been implemented and evaluated.
+No tool loop, model-generated query expansion or autonomous follow-up retrieval
+is part of the baseline. The current iteration has been evaluated against the
+same source-verified benchmark as the dense baseline.
 
 ## Response contract
 

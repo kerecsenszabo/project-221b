@@ -11,13 +11,12 @@ Implemented:
 - checksum-verified Project Gutenberg ingestion;
 - cleaning, chapter/story-aware chunking and SQLite indexing;
 - local `nomic-embed-text` embeddings through Ollama;
-- cosine-similarity passage retrieval with book and title filters;
+- hybrid dense and BM25 passage retrieval with book and section hints;
 - structured answer generation with `granite4.2:3b` through Ollama;
 - deterministic citation and answer validation with controlled refusal;
 - SQLite request traces containing model, evidence, verification and latency;
-- tests and a corpus/index audit.
-
-The evaluation benchmark is not implemented yet.
+- tests, a corpus/index audit and a reproducible 30-case benchmark;
+- a documented baseline and v1.3 iteration with before/after metrics.
 
 ## Prerequisites
 
@@ -81,7 +80,7 @@ Doyle's autobiography, a cross-story question, and a safe refusal. Use
 uv run project-221b-ask "Who is Sherlock Holmes?"
 ```
 
-The pipeline validates the request, retrieves the five highest-ranked passages,
+The pipeline validates the request, retrieves up to five ranked passages,
 asks the local model for structured JSON, and verifies every citation against
 the retrieved set. Missing, malformed or invented citations produce a controlled
 `insufficient_evidence` response. Answered responses contain one to three
@@ -116,6 +115,20 @@ uv run --group dev ruff check src tests
 uv run --group dev pytest
 uv run python scripts/audit_index.py
 ```
+
+## Run the benchmark
+
+The benchmark validates its exact local evidence before invoking the answering
+pipeline. It reports status accuracy, answerable-question answer rate, refusal
+accuracy, whether gold evidence was retrieved and cited, and latency.
+
+```bash
+uv run project-221b-eval \
+  --output evals/results-baseline.json
+```
+
+Benchmark labels, metrics and result files are documented in
+[`evals/README.md`](evals/README.md).
 
 ## Corpus boundary
 

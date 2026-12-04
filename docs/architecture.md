@@ -2,15 +2,15 @@
 
 ## Status and objective
 
-This document fixes the architecture of the first runnable baseline. It describes
-the boundary implemented in `src/project_221b/`; the answer pipeline has been run
-end to end, while the evaluation benchmark remains a later deliverable.
+This document describes the implemented baseline and its first evaluated
+iteration. The answer pipeline runs end to end and the benchmark is reproducible
+through `uv run project-221b-eval`.
 
-The baseline is a local, single-pass dense retrieval and cited-answer pipeline. Its
-job is to answer a general reader's question from a fixed Sherlock Holmes corpus,
-show the evidence, or return `insufficient_evidence`. Retrieval, context selection,
-citation verification and refusal are deterministic application responsibilities.
-The language model is the writing layer only.
+The application is a local, evidence-grounded retrieval and cited-answer pipeline.
+Its job is to answer a general reader's question from a fixed Sherlock Holmes
+corpus, show the evidence, or return `insufficient_evidence`. Retrieval, context
+selection, citation verification and refusal are deterministic application
+responsibilities. The language model is the writing layer only.
 
 ## System context
 
@@ -92,17 +92,18 @@ Validation enforces the local request boundary before any model call:
 
 Validation does not use model knowledge to broaden the corpus.
 
-### 3. Dense retrieval
+### 3. Hybrid retrieval
 
 The question is embedded with `nomic-embed-text:latest`. Passage vectors were
 created during ingestion from text that includes the source title, chapter or
-story heading, and passage body. Retrieval searches the SQLite `passages` table,
-compares normalized vectors by cosine similarity and returns a bounded ranked
-candidate list controlled by `RETRIEVAL_TOP_K`.
+story heading, and passage body. Retrieval searches the SQLite `passages` table
+and combines cosine similarity with a local BM25 ranking using reciprocal-rank
+fusion. Exact quotations, named works or story sections and salient phrases can
+promote otherwise lower-ranked evidence. The result is bounded by
+`RETRIEVAL_TOP_K`.
 
-Retrieval is single-pass: one query embedding, one local similarity search. The
-baseline does not rewrite the query, call an agent tool or merge a sparse-search
-ranking.
+Retrieval remains one query pass and one local ranking operation. It does not
+rewrite the query through a model or call an agent tool.
 
 Each candidate carries a stable ID in this form:
 
@@ -117,11 +118,11 @@ traffic.
 
 ### 4. Context selection
 
-The baseline retrieves the five highest-ranked candidates and supplies all five to
-the local model. Each supplied record retains its stable ID, source title, chapter
-or story name, source type and original passage text. The prompt labels evidence
-from *Memories and Adventures* as Doyle's autobiography and all other supplied
-works as Sherlock Holmes fiction.
+The baseline retrieves the configured candidate set and supplies it to the local
+model. Each supplied record retains its stable ID, source title, chapter or story
+name, source type and original passage text. The prompt labels evidence from
+*Memories and Adventures* as Doyle's autobiography and all other supplied works
+as Sherlock Holmes fiction.
 
 The retrieved passage IDs, not model-produced references, are the canonical
 citation targets. The model may cite at most three of the five IDs. If retrieval
@@ -129,7 +130,9 @@ returns no candidates, the request skips generation and enters the refusal path.
 
 ### 5. Cited answer generation
 
-`granite4.2:3b` receives the question and only the selected passages. Its prompt
+`granite4.2:3b` receives the question and only the selected passages. Thinking
+mode is disabled so the model returns the structured JSON contract instead of
+internal reasoning or an empty answer. Its prompt
 requires a concise answer, one to three selected passage IDs and limitations. It
 must identify whether evidence is fictional or autobiographical when that
 distinction matters.
@@ -266,13 +269,16 @@ The expected code layout follows the repository rules:
 - `evals/`: benchmark questions, labels and comparable result files;
 - `tests/`: contract, citation, refusal and trace tests.
 
-## Baseline constraints and later iterations
+## Evaluation and remaining constraints
 
-The baseline deliberately has no query rewriting, hybrid search, reranker,
-multi-step retrieval, web access or autonomous tools. The first improvement must
-be evaluated against the same benchmark and citation/refusal checks so before and
-after results remain comparable.
+Benchmark 1.3 contains 30 source-verified cases. The first recorded iteration
+added hybrid retrieval and fixed structured generation by disabling model
+thinking. Status matches improved from 9/30 to 21/30 and cited gold evidence from
+15.4% to 46.2%; refusal accuracy stayed at 100%. The per-case evidence is stored
+under `evals/`.
 
-The main known limitation is that dense similarity alone may retrieve topically
-related passages that do not entail the requested fact. This must be measured
-through evidence relevance and support checks before adding complexity.
+The pipeline still has no query rewriting, cross-encoder reranker, multi-step
+retrieval, web access or autonomous tools. The remaining limitation is that a
+retrieved section can be relevant while the exact explanatory passage is absent
+from the top five. Further gains should continue to be measured against the same
+benchmark and citation/refusal checks.

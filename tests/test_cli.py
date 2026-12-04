@@ -29,7 +29,7 @@ def _make_response(
             embedding_model="nomic-embed-text",
             llm_used=True,
             fallback_used=status != "answered",
-            retrieval_method="dense_cosine_similarity_top_5",
+            retrieval_method="dense_bm25_rrf_with_exact_hints",
             retrieved_passages=["memoirs-of-sherlock-holmes:001:0011"],
             cited_passages=[item.passage_id for item in evidence],
             verification="passed" if status == "answered" else "failed",

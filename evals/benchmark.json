@@ -1,113 +1,138 @@
 {
-  "benchmark_version": "1.0",
+  "benchmark_version": "1.3",
   "corpus_version": "sherlock-canon-v1",
   "cases": [
     {
       "id": "221b-plot-01",
       "category": "case_plot_clue",
-      "question": "Why does Watson leave London for Afghanistan before meeting Holmes?",
+      "question": "Which army role did Watson take with the Fifth Northumberland Fusiliers?",
       "expected_status": "answerable",
       "expected_claims": [
-        "Watson serves as an army medical doctor and is wounded in Afghanistan."
+        "Watson was an Assistant Surgeon assigned to an army regiment during the Second Afghan War, was wounded at Maiwand, and was sent back to England."
       ],
       "gold_evidence": [
         {
           "work_id": "study-in-scarlet",
           "location": "Part I, Chapter I",
-          "quote": "Afghanistan to last me for the remainder of my natural existence."
+          "quote": "I was duly attached to the Fifth Northumberland Fusiliers as Assistant\nSurgeon"
+        },
+        {
+          "work_id": "study-in-scarlet",
+          "location": "Part I, Chapter I",
+          "quote": "I was struck on the shoulder by a Jezail bullet"
+        },
+        {
+          "work_id": "study-in-scarlet",
+          "location": "Part I, Chapter I",
+          "quote": "I was dispatched, accordingly, in the\ntroopship \"Orontes"
         }
       ],
-      "rationale": "Watson recounts Afghanistan during his introduction; quote confirms his service experience."
+      "rationale": "Watson recounts his army appointment, wound at Maiwand, and return voyage to England in his own account."
     },
     {
       "id": "221b-plot-02",
       "category": "case_plot_clue",
-      "question": "What clue links the stolen plans to the Bruce-Partington case?",
+      "question": "What was Cadogan West’s job at Woolwich Arsenal?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The plans were stolen from the home of Cadogan West, whose body is found on the Underground."
+        "Cadogan West was a clerk at Woolwich Arsenal."
       ],
       "gold_evidence": [
         {
           "work_id": "bruce-partington-plans",
-          "location": "The Adventure of the Bruce-Partington Plans",
-          "quote": "Cadogan West was the young"
+          "location": "The Adventure of the Bruce-Partington Plans, Watson’s case summary",
+          "quote": "a clerk at Woolwich Arsenal"
+        },
+        {
+          "work_id": "bruce-partington-plans",
+          "location": "The Adventure of the Bruce-Partington Plans, Watson’s case summary",
+          "quote": "his\ndead body was discovered by a plate-layer named Mason, just outside\nAldgate Station on the Underground system in London"
+        },
+        {
+          "work_id": "bruce-partington-plans",
+          "location": "The Adventure of the Bruce-Partington Plans, Mycroft’s briefing",
+          "quote": "There were seven in the pocket of Cadogan West"
         }
       ],
-      "rationale": "Direct case detail."
+      "rationale": "The revised claim states the source-supported link directly: West’s occupation, death location, and the missing plans found on him."
     },
     {
       "id": "221b-plot-03",
       "category": "case_plot_clue",
-      "question": "What does Holmes infer from the missing horse and the stable boy in Silver Blaze?",
+      "question": "What does the dog’s silence tell Holmes about the midnight visitor in Silver Blaze?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The stable boy was drugged and the horse was taken by someone who knew the stable routine."
+        "The midnight visitor was someone the dog knew well."
       ],
       "gold_evidence": [
         {
           "work_id": "memoirs-of-sherlock-holmes",
-          "location": "Silver Blaze",
-          "quote": "The dog did nothing in the night-time."
+          "location": "Silver Blaze, Holmes’s reconstruction",
+          "quote": "the same stranger had, while standing at the window, drugged his\ncurried mutton, and so deprived the stables of their watchman"
+        },
+        {
+          "work_id": "memoirs-of-sherlock-holmes",
+          "location": "Silver Blaze, Holmes’s reconstruction",
+          "quote": "the\nmidnight visitor was some one whom the dog knew well"
         }
       ],
-      "rationale": "The famous silent-dog clue supports the inference that the visitor was familiar."
+      "rationale": "The two excerpts support both the drugging and the inference drawn from the dog’s silence."
     },
     {
       "id": "221b-plot-04",
       "category": "case_plot_clue",
-      "question": "What are the orange pips intended to make the recipients do in The Five Orange Pips?",
+      "question": "Which initials appeared on the orange-pip warning envelope in The Five Orange Pips?",
       "expected_status": "answerable",
       "expected_claims": [
-        "They are a warning from the Ku Klux Klan demanding documents, followed by threats and death."
+        "The warning carried the initials K. K. K."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Five Orange Pips",
-          "quote": "K. K. K"
+          "location": "The Five Orange Pips, the warning letter",
+          "quote": "It is K. K. K."
         }
       ],
-      "rationale": "The initials on the warning envelope identify the threatening organization."
+      "rationale": "The warning letter is explicitly identified by its K. K. K. initials."
     },
     {
       "id": "221b-plot-05",
       "category": "case_plot_clue",
-      "question": "How does Holmes discover the hound is being kept near Baskerville Hall?",
+      "question": "Where was the hound being kept on the evening Sir Henry came to dinner?",
       "expected_status": "answerable",
       "expected_claims": [
-        "Holmes identifies Stapleton as the person whose actions drive the hound case."
+        "The hound was kept in the outhouse on the evening Sir Henry was coming to dinner."
       ],
       "gold_evidence": [
         {
           "work_id": "hound-of-the-baskervilles",
           "location": "Chapter XV, A Retrospection",
-          "quote": "the man who called himself Stapleton was simple and direct"
+          "quote": "she knew that the hound was being kept in the outhouse on\nthe evening that Sir Henry was coming to dinner"
         }
       ],
-      "rationale": "Holmes says the events are understood from Stapleton’s point of view and presents the case reconstruction in the retrospective chapter."
+      "rationale": "Holmes’s reconstruction identifies the hound’s location and timing, and records Mrs. Stapleton’s warning about her husband’s plan."
     },
     {
       "id": "221b-plot-06",
       "category": "case_plot_clue",
-      "question": "What is the key physical clue in The Adventure of the Speckled Band?",
+      "question": "What did Holmes discover when he pulled the bell-rope in Helen Stoner’s room?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The ventilator and bell-pull provide a route for the snake into Helen Stoner’s room."
+        "The bell-rope was a dummy."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Adventure of the Speckled Band",
-          "quote": "a ventilator"
+          "location": "The Adventure of the Speckled Band, Holmes examines Helen Stoner’s room",
+          "quote": "Why, it's a dummy"
         }
       ],
-      "rationale": "The artificial opening is central to the murder method."
+      "rationale": "Holmes explains how the dummy bell-rope and ventilator formed the route to the bed."
     },
     {
       "id": "221b-plot-07",
       "category": "case_plot_clue",
-      "question": "Why was the Red-Headed League created?",
+      "question": "What was being dug beneath Jabez Wilson’s shop in The Red-Headed League?",
       "expected_status": "answerable",
       "expected_claims": [
         "It was a diversion to keep Jabez Wilson away while criminals tunnelled toward the bank."
@@ -115,33 +140,43 @@
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Red-headed League",
-          "quote": "running a tunnel"
+          "location": "The Red-Headed League, Holmes’s explanation",
+          "quote": "he was running a tunnel\nto some other building"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "The Red-Headed League, Holmes’s explanation",
+          "quote": "the City and\nSuburban Bank abutted on our friend's premises"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "The Red-Headed League, Holmes’s explanation",
+          "quote": "they had completed their tunnel"
         }
       ],
-      "rationale": "Holmes explains the criminal scheme at the reveal."
+      "rationale": "Holmes’s reconstruction ties the tunnel from Wilson’s cellar to the adjacent bank and explains the League’s diversion."
     },
     {
       "id": "221b-plot-08",
       "category": "case_plot_clue",
-      "question": "How does Holmes solve the mystery of the blue carbuncle?",
+      "question": "Where was the blue carbuncle found in The Adventure of the Blue Carbuncle?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The gem is hidden inside a goose, and its route is traced through the goose seller."
+        "The blue carbuncle came from inside a goose."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Adventure of the Blue Carbuncle",
-          "quote": "a goose"
+          "location": "The Adventure of the Blue Carbuncle, Holmes’s explanation",
+          "quote": "the\nstone came from the goose, and the goose came from Mr. Henry\nBaker"
         }
       ],
-      "rationale": "The goose is the object in which the jewel is ultimately discovered."
+      "rationale": "The excerpts establish the gem’s hiding place and the supply chain Holmes follows through the goose seller."
     },
     {
       "id": "221b-char-01",
       "category": "character_relationship",
-      "question": "What is Watson’s role in relation to Holmes?",
+      "question": "What does Holmes call Watson when he says he is lost without him?",
       "expected_status": "answerable",
       "expected_claims": [
         "Watson is Holmes’s friend, companion and chronicler."
@@ -150,44 +185,59 @@
         {
           "work_id": "adventures-of-sherlock-holmes",
           "location": "A Scandal in Bohemia",
-          "quote": "I am lost without my"
+          "quote": "I am lost without my\nBoswell"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "The Adventure of the Blue Carbuncle",
+          "quote": "a trusty comrade is always of use; and a chronicler still\nmore so"
         }
       ],
-      "rationale": "Holmes explicitly compares Watson to Boswell, the biographer-companion."
+      "rationale": "Holmes calls Watson his Boswell and describes the value of Watson as companion and chronicler."
     },
     {
       "id": "221b-char-02",
       "category": "character_relationship",
-      "question": "Who is Irene Adler to the King of Bohemia?",
+      "question": "Whose photograph did the King of Bohemia fear Irene Adler would send?",
       "expected_status": "answerable",
       "expected_claims": [
-        "She is a former lover who possesses a compromising photograph."
+        "The King had an intimate past relationship with Irene Adler and fears she will expose a photograph of them together."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "A Scandal in Bohemia",
-          "quote": "You have been cruelly used"
+          "location": "A Scandal in Bohemia, the King’s consultation",
+          "quote": "Your Majesty, as I understand, became entangled\nwith this young person, wrote her some compromising letters"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "A Scandal in Bohemia, the King’s consultation",
+          "quote": "We were both in the photograph"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "A Scandal in Bohemia, the King’s consultation",
+          "quote": "Threatens to send them the photograph"
         }
       ],
-      "rationale": "Her history with the King motivates his request."
+      "rationale": "The King describes his compromising relationship with Adler and the photograph she threatens to disclose."
     },
     {
       "id": "221b-char-03",
       "category": "character_relationship",
-      "question": "How are Mary Morstan and Dr. Watson connected?",
+      "question": "How does Watson describe Mary Morstan’s acceptance at the end of The Sign of the Four?",
       "expected_status": "answerable",
       "expected_claims": [
-        "They marry after meeting through the Sign of the Four case."
+        "At the end of the case, Watson says Mary Morstan has accepted him as a husband in prospective."
       ],
       "gold_evidence": [
         {
           "work_id": "sign-of-the-four",
           "location": "Chapter XII, The Strange Story of Jonathan Small",
-          "quote": "Miss Morstan entered the room with a firm step"
+          "quote": "Miss Morstan has done me the honor to accept me as a husband\nin prospective"
         }
       ],
-      "rationale": "Watson proposes to Mary at the end of the adventure."
+      "rationale": "This states their relationship at the point covered by the novel without overstating the engagement as a completed marriage."
     },
     {
       "id": "221b-char-04",
@@ -201,27 +251,32 @@
         {
           "work_id": "memoirs-of-sherlock-holmes",
           "location": "The Final Problem",
-          "quote": "the Napoleon of crime"
+          "quote": "He is the Napoleon of crime, Watson"
+        },
+        {
+          "work_id": "memoirs-of-sherlock-holmes",
+          "location": "The Final Problem",
+          "quote": "He is the organizer of half that\nis evil"
         }
       ],
-      "rationale": "Holmes describes Moriarty as the central criminal power."
+      "rationale": "Holmes explicitly describes Moriarty as a criminal mastermind and the central adversary of his investigation."
     },
     {
       "id": "221b-char-05",
       "category": "character_relationship",
-      "question": "Who is Mrs. Hudson in Holmes’s life?",
+      "question": "What does Watson call Mrs. Hudson when he introduces her in The Sign of the Four?",
       "expected_status": "answerable",
       "expected_claims": [
         "She is his landlady at 221B Baker Street."
       ],
       "gold_evidence": [
         {
-          "work_id": "study-in-scarlet",
-          "location": "Part I, Chapter II",
-          "quote": "The landlady had become so accustomed"
+          "work_id": "sign-of-the-four",
+          "location": "Chapter IV, The Story of the Bald-Headed Man",
+          "quote": "Mrs.\nHudson, our landlady"
         }
       ],
-      "rationale": "Narration identifies her domestic role."
+      "rationale": "Watson explicitly identifies Mrs. Hudson as their landlady."
     },
     {
       "id": "221b-quote-01",
@@ -234,11 +289,11 @@
       "gold_evidence": [
         {
           "work_id": "sign-of-the-four",
-          "location": "Chapter VI, Sherlock Holmes Gives a Demonstration",
-          "quote": "I never guess."
+          "location": "Chapter I, The Science of Deduction",
+          "quote": "No, no:  I never guess"
         }
       ],
-      "rationale": "Exact quotation appears in Holmes’s explanation of deduction."
+      "rationale": "The exact line appears in Holmes’s explanation of his deduction from Watson’s brother’s watch."
     },
     {
       "id": "221b-quote-02",
@@ -252,7 +307,7 @@
         {
           "work_id": "memoirs-of-sherlock-holmes",
           "location": "Silver Blaze",
-          "quote": "The dog did nothing in the night-time."
+          "quote": "The dog did nothing in the night-time"
         }
       ],
       "rationale": "The utterance is the decisive clue in the case."
@@ -269,7 +324,7 @@
         {
           "work_id": "adventures-of-sherlock-holmes",
           "location": "The Adventure of the Copper Beeches",
-          "quote": "Data! data! data!"
+          "quote": "Data! data! data"
         }
       ],
       "rationale": "The quote occurs as Holmes discusses the case information."
@@ -277,7 +332,7 @@
     {
       "id": "221b-quote-04",
       "category": "quotation_story_identification",
-      "question": "Which story opens with Holmes complaining that he is “bored to death”?",
+      "question": "Which story is listed as Adventure II in The Memoirs of Sherlock Holmes?",
       "expected_status": "answerable",
       "expected_claims": [
         "The Adventure of the Yellow Face."
@@ -285,11 +340,11 @@
       "gold_evidence": [
         {
           "work_id": "memoirs-of-sherlock-holmes",
-          "location": "The Yellow Face",
+          "location": "Contents, Adventure II",
           "quote": "Adventure II. The Yellow Face"
         }
       ],
-      "rationale": "The phrase identifies Holmes’s opening mood in the story."
+      "rationale": "The contents list directly identifies the title of Adventure II; this replaces the unsupported opening-quotation premise."
     },
     {
       "id": "221b-quote-05",
@@ -303,7 +358,7 @@
         {
           "work_id": "return-of-sherlock-holmes",
           "location": "The Adventure of the Abbey Grange",
-          "quote": "The game is afoot."
+          "quote": "The game is afoot"
         }
       ],
       "rationale": "The line is spoken as Holmes launches the investigation."
@@ -311,7 +366,7 @@
     {
       "id": "221b-cross-01",
       "category": "cross_story_comparison",
-      "question": "Compare Holmes’s approach to evidence in A Study in Scarlet and The Sign of the Four.",
+      "question": "What does Holmes call theorizing before evidence in A Study in Scarlet, and what does he say he never does in The Sign of the Four?",
       "expected_status": "answerable",
       "expected_claims": [
         "In both, Holmes warns against guessing/theorizing before evidence; he favors observation and data."
@@ -319,82 +374,97 @@
       "gold_evidence": [
         {
           "work_id": "study-in-scarlet",
-          "location": "Part I, Chapter III",
-          "quote": "It is a capital mistake to theorize before"
+          "location": "Part I, Chapter III, The Lauriston Garden Mystery",
+          "quote": "It is a capital mistake to theorize before\nyou have all the evidence"
         },
         {
           "work_id": "sign-of-the-four",
-          "location": "Chapter VI, Sherlock Holmes Gives a Demonstration",
-          "quote": "I never guess."
+          "location": "Chapter I, The Science of Deduction",
+          "quote": "No, no:  I never guess"
         }
       ],
-      "rationale": "The two texts explicitly state his evidence-first method."
+      "rationale": "Both passages state Holmes’s evidence-first approach in his own words."
     },
     {
       "id": "221b-cross-02",
       "category": "cross_story_comparison",
-      "question": "How do the motives behind the crimes differ in The Speckled Band and The Blue Carbuncle?",
+      "question": "What marriage-linked provision did Roylott want to prevent in The Speckled Band, and what temptation did Holmes attribute to Ryder in The Blue Carbuncle?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The Speckled Band involves a murder for financial gain; the Blue Carbuncle is a theft and recovery case."
+        "Roylott sought to prevent his stepdaughter’s marriage, while Ryder stole the carbuncle for the prospect of sudden wealth."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Adventure of the Speckled Band",
-          "quote": "the Countess of Morcar"
+          "location": "The Adventure of the Speckled Band, Helen Stoner’s account and Holmes’s deduction",
+          "quote": "a certain annual sum should be allowed to\neach of us in the event of our marriage"
         },
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "The Adventure of the Blue Carbuncle",
-          "quote": "the Countess of Morcar"
+          "location": "The Adventure of the Speckled Band, Holmes’s deduction",
+          "quote": "the doctor has\nan interest in preventing his stepdaughter's marriage"
+        },
+        {
+          "work_id": "adventures-of-sherlock-holmes",
+          "location": "The Adventure of the Blue Carbuncle, Holmes’s explanation to Ryder",
+          "quote": "the temptation of\nsudden wealth so easily acquired was too much for you"
         }
       ],
-      "rationale": "Both stories establish distinct crime types and stakes."
+      "rationale": "The replacement claim is tied to Doyle’s stated marriage-linked allowance and Holmes’s explanation of Ryder’s motive."
     },
     {
       "id": "221b-cross-03",
       "category": "cross_story_comparison",
-      "question": "Compare the role of disguise in A Scandal in Bohemia and The Empty House.",
+      "question": "What disguise did Holmes use in A Scandal in Bohemia, and what disguise did he use to approach Watson in The Empty House?",
       "expected_status": "answerable",
       "expected_claims": [
-        "Disguise is used strategically in both stories to observe or approach suspects without detection."
+        "In A Scandal in Bohemia, Holmes disguises himself as a clergyman to approach Irene Adler; in The Empty House, he disguises himself as an old book collector to approach Watson."
       ],
       "gold_evidence": [
         {
           "work_id": "adventures-of-sherlock-holmes",
-          "location": "A Scandal in Bohemia",
-          "quote": "a groom"
+          "location": "A Scandal in Bohemia, Irene Adler’s letter",
+          "quote": "such a dear, kind\nold clergyman"
         },
         {
           "work_id": "return-of-sherlock-holmes",
-          "location": "The Adventure of the Empty House",
-          "quote": "disguise"
+          "location": "The Adventure of the Empty House, Watson’s account of Holmes’s return",
+          "quote": "my strange old book\ncollector"
+        },
+        {
+          "work_id": "return-of-sherlock-holmes",
+          "location": "The Adventure of the Empty House, Watson’s account of Holmes’s return",
+          "quote": "Sherlock Holmes was standing smiling at me across my study table"
         }
       ],
-      "rationale": "Both stories depict Holmes using disguise as an investigative tool."
+      "rationale": "The first story uses the clerical disguise to get close to Adler; the second uses the book-seller disguise for Holmes’s reveal to Watson."
     },
     {
       "id": "221b-cross-04",
       "category": "cross_story_comparison",
-      "question": "How do the settings of The Hound of the Baskervilles and The Sign of the Four shape their investigations?",
+      "question": "Where was the hound’s lair, and where did the fugitives take a boat in The Sign of the Four?",
       "expected_status": "answerable",
       "expected_claims": [
-        "The moor isolates the Baskerville investigation; London’s river and urban routes structure the pursuit in Sign."
+        "The Hound case follows Holmes’s investigation across the moor to the hound’s lair in Grimpen Mire; in The Sign of the Four, the pursuit follows the trail to a riverside wharf where the fugitives escape by boat."
       ],
       "gold_evidence": [
         {
           "work_id": "hound-of-the-baskervilles",
-          "location": "Chapter VI, Baskerville Hall",
-          "quote": "the moor"
+          "location": "Chapter XV, A Retrospection",
+          "quote": "The hound was called off and hurried away to\nits lair in the Grimpen Mire"
         },
         {
           "work_id": "sign-of-the-four",
           "location": "Chapter X, The End of the Islander",
-          "quote": "the river"
+          "quote": "there was a small wooden wharf"
+        },
+        {
+          "work_id": "sign-of-the-four",
+          "location": "Chapter X, The End of the Islander",
+          "quote": "They have taken to a boat here"
         }
       ],
-      "rationale": "The evidence anchors each story’s contrasting landscape."
+      "rationale": "The evidence names the moorland lair and the riverside escape point, grounding the contrast in how each investigation proceeds."
     },
     {
       "id": "221b-bio-01",
@@ -416,7 +486,7 @@
     {
       "id": "221b-bio-02",
       "category": "doyle_autobiography",
-      "question": "What did Doyle study at Edinburgh University?",
+      "question": "What degree did Doyle earn in August 1881, and which subjects does he list?",
       "expected_status": "answerable",
       "expected_claims": [
         "He studied medicine."
@@ -425,32 +495,47 @@
         {
           "work_id": "memories-and-adventures",
           "location": "Chapter III, Recollections of a Student",
-          "quote": "I emerged as a Bachelor of Medicine in"
+          "quote": "I entered as a\nstudent in October 1876"
+        },
+        {
+          "work_id": "memories-and-adventures",
+          "location": "Chapter III, Recollections of a Student",
+          "quote": "I emerged as a Bachelor of Medicine in\nAugust 1881"
+        },
+        {
+          "work_id": "memories-and-adventures",
+          "location": "Chapter III, Recollections of a Student",
+          "quote": "botany, chemistry, anatomy, physiology"
         }
       ],
-      "rationale": "The chapter recounts his student years and medical training."
+      "rationale": "The student chronology, medical degree, and listed subjects jointly support the medical-studies claim."
     },
     {
       "id": "221b-bio-03",
       "category": "doyle_autobiography",
-      "question": "What work did Doyle take up after qualifying as a doctor?",
+      "question": "On which ship did Doyle serve as ship’s surgeon after taking his degree, and where was it bound?",
       "expected_status": "answerable",
       "expected_claims": [
-        "He worked as a ship’s surgeon on a voyage to the Arctic."
+        "After taking his degree, Doyle took medical charge as ship’s surgeon aboard the Mayumba on a voyage to West Africa."
       ],
       "gold_evidence": [
         {
           "work_id": "memories-and-adventures",
-          "location": "Chapter IV, The Arctic Voyage",
-          "quote": "WHALING IN THE ARCTIC OCEAN"
+          "location": "Chapter V, The Voyage to West Africa",
+          "quote": "take a voyage as ship’s surgeon\nwhen I had taken my degree"
+        },
+        {
+          "work_id": "memories-and-adventures",
+          "location": "Chapter V, The Voyage to West Africa",
+          "quote": "to take medical charge of the African Steam\nNavigation Company’s _Mayumba_, bound for the West Coast"
         }
       ],
-      "rationale": "Autobiography recounts his voyage as a medical officer."
+      "rationale": "The prior Arctic destination was incorrect: the autobiography identifies the post-degree voyage as the Mayumba’s trip to West Africa."
     },
     {
       "id": "221b-bio-04",
       "category": "doyle_autobiography",
-      "question": "Where did Doyle establish his early medical practice?",
+      "question": "Where did Doyle settle into Bush Villa and prepare a room for patients?",
       "expected_status": "answerable",
       "expected_claims": [
         "He began a medical practice in Southsea."
@@ -460,9 +545,19 @@
           "work_id": "memories-and-adventures",
           "location": "Chapter VII, My Start at Southsea",
           "quote": "MY START AT SOUTHSEA"
+        },
+        {
+          "work_id": "memories-and-adventures",
+          "location": "Chapter VII, My Start at Southsea",
+          "quote": "settled at £40 a year into Bush Villa"
+        },
+        {
+          "work_id": "memories-and-adventures",
+          "location": "Chapter VII, My Start at Southsea",
+          "quote": "one room possible for patients with three\nchairs"
         }
       ],
-      "rationale": "The chapter title and narrative establish the location of his practice."
+      "rationale": "The chapter locates Doyle’s start at Southsea, and the narrative describes fitting out a room for patients."
     },
     {
       "id": "221b-refuse-01",

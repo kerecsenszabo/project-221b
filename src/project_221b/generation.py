@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from .config import settings
-from .models import GeneratedAnswer, PassageEvidence
+from .models import PassageEvidence
 from .ollama import KEEP_ALIVE_SECONDS, temporary_model
 
 SYSTEM_PROMPT = """You are a knowledgeable Sherlock Holmes guide.
@@ -101,8 +101,9 @@ def generate_answer(
                     "model": model_name,
                     "system": SYSTEM_PROMPT,
                     "prompt": build_generation_prompt(question, passages),
-                    "format": GeneratedAnswer.model_json_schema(),
+                    "format": "json",
                     "stream": False,
+                    "think": False,
                     "keep_alive": KEEP_ALIVE_SECONDS,
                     "options": {"temperature": 0},
                 },

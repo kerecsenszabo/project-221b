@@ -109,6 +109,26 @@ def test_book_id_and_title_filters_work(index_path: Path) -> None:
     assert {result.book_id for result in by_title} == {"fiction"}
 
 
+def test_exact_phrase_promotes_matching_passage(index_path: Path) -> None:
+    results = retrieval.retrieve_passages(
+        'Find “A lower-scoring fictional passage”.',
+        top_k=1,
+        index_path=index_path,
+    )
+
+    assert [result.passage_id for result in results] == ["fiction:001:0002"]
+
+
+def test_named_work_hint_limits_results(index_path: Path) -> None:
+    results = retrieval.retrieve_passages(
+        "Who appears in A Study in Scarlet?",
+        top_k=3,
+        index_path=index_path,
+    )
+
+    assert {result.book_id for result in results} == {"fiction"}
+
+
 def test_missing_index_fails_before_embedding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

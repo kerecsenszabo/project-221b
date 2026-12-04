@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import math
+import re
 import sqlite3
+from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 from urllib.parse import quote
@@ -28,6 +31,280 @@ REQUIRED_COLUMNS = {
         "embedding_model",
     },
 }
+
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+QUOTE_RE = re.compile(r'["“](.+?)[\"”]')
+SECTION_STOPWORDS = {
+    "a",
+    "adventure",
+    "adventures",
+    "an",
+    "and",
+    "at",
+    "case",
+    "chapter",
+    "collection",
+    "for",
+    "in",
+    "of",
+    "on",
+    "problem",
+    "return",
+    "sherlock",
+    "the",
+    "to",
+    "holmes",
+}
+LEXICAL_STOPWORDS = {
+    "a", "about", "after", "all", "an", "and", "are", "as", "at", "be",
+    "been", "before", "being", "but", "by", "can", "could", "did", "do",
+    "does", "for", "from", "had", "has", "have", "her", "him", "his", "how",
+    "i", "in", "into", "is", "it", "its", "me", "my", "of", "on", "or",
+    "our", "she", "some", "that", "the", "their", "them", "then", "there",
+    "these", "they", "this", "those", "to", "was", "were", "what", "when",
+    "where", "which", "who", "why", "with", "would", "you",
+}
+
+
+def _tokens(text: str) -> list[str]:
+    return TOKEN_RE.findall(text.casefold())
+
+
+def _normalized_words(text: str) -> str:
+    return " ".join(_tokens(text))
+
+
+def _stem(token: str) -> str:
+    if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+        return token[:-1]
+    return token
+
+
+def _is_navigation(text: str) -> bool:
+    """Identify indexes and contents pages that mention many names but answer little."""
+    compact = text.strip()
+    if not compact:
+        return True
+    digit_count = sum(character.isdigit() for character in compact)
+    line_count = compact.count("\n") + 1
+    return digit_count / len(compact) > 0.06 or line_count > 30 and digit_count > 20
+
+
+def _section_hints(question: str, rows: Sequence[sqlite3.Row]) -> set[tuple[str, str | None]]:
+    """Find works and story sections named directly in the question."""
+    query_tokens = {_stem(token) for token in _tokens(question)}
+    hints: set[tuple[str, str | None]] = set()
+    seen: set[tuple[str, str | None, str]] = set()
+    for row in rows:
+        book_id = str(row["book_id"])
+        title = str(row["title"])
+        chapter = str(row["chapter"] or "")
+        key = (book_id, chapter or None, title)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        title_tokens = {
+            token
+            for token in map(_stem, _tokens(title))
+            if token not in SECTION_STOPWORDS and not token.isdigit()
+        }
+        if (
+            title_tokens <= query_tokens
+            and (len(title_tokens) >= 2 or title_tokens == {"memoirs"})
+        ):
+            hints.add((book_id, None))
+            continue
+
+        chapter_tokens = {
+            token
+            for token in map(_stem, _tokens(chapter))
+            if token not in SECTION_STOPWORDS and not token.isdigit()
+        }
+        if len(chapter_tokens) >= 2 and chapter_tokens <= query_tokens:
+            hints.add((book_id, chapter))
+    return hints
+
+
+def _bm25_scores(question: str, rows: Sequence[sqlite3.Row]) -> list[float]:
+    documents = [_tokens(str(row["text"])) for row in rows]
+    document_count = len(rows)
+    average_length = max(1.0, sum(map(len, documents)) / document_count)
+    document_frequency: Counter[str] = Counter()
+    for document in documents:
+        document_frequency.update(set(document))
+    query_terms = {
+        token for token in _tokens(question) if token not in LEXICAL_STOPWORDS
+    }
+
+    scores: list[float] = []
+    for document in documents:
+        frequencies = Counter(document)
+        score = 0.0
+        for term in query_terms:
+            frequency = frequencies.get(term, 0)
+            if not frequency:
+                continue
+            df = document_frequency[term]
+            inverse_frequency = math.log1p(
+                (document_count - df + 0.5) / (df + 0.5)
+            )
+            score += inverse_frequency * frequency * 2.2 / (
+                frequency + 1.2 * (0.25 + 0.75 * len(document) / average_length)
+            )
+        scores.append(score)
+    return scores
+
+
+def _hybrid_ranking(
+    question: str,
+    rows: Sequence[sqlite3.Row],
+    dense_scores: np.ndarray,
+    limit: int,
+) -> list[int]:
+    """Fuse dense and BM25 ranks, then prioritize precise query hints."""
+    lexical_scores = _bm25_scores(question, rows)
+    passage_ids = [str(row["passage_id"]) for row in rows]
+    dense_order = sorted(
+        range(len(rows)),
+        key=lambda index: (-float(dense_scores[index]), passage_ids[index]),
+    )
+    hints = _section_hints(question, rows)
+    if max(lexical_scores, default=0.0) <= 0.0 and not hints:
+        return dense_order[:limit]
+    lexical_order = sorted(
+        range(len(rows)),
+        key=lambda index: (-lexical_scores[index], passage_ids[index]),
+    )
+    dense_rank = {index: rank for rank, index in enumerate(dense_order, 1)}
+    lexical_rank = {index: rank for rank, index in enumerate(lexical_order, 1)}
+    fused_order = sorted(
+        range(len(rows)),
+        key=lambda index: (
+            -(1 / (20 + dense_rank[index]) + 1 / (20 + lexical_rank[index])),
+            passage_ids[index],
+        ),
+    )
+    fused_rank = {index: rank for rank, index in enumerate(fused_order)}
+
+    exact_matches: set[int] = set()
+    for phrase in QUOTE_RE.findall(question):
+        normalized_phrase = _normalized_words(phrase)
+        if len(normalized_phrase.split()) < 2:
+            continue
+        exact_matches.update(
+            index
+            for index, row in enumerate(rows)
+            if f" {normalized_phrase} " in f" {_normalized_words(str(row['text']))} "
+        )
+
+    if "doyle" in set(_tokens(question)):
+        hints.add(("memories-and-adventures", None))
+    book_hints = {book_id for book_id, chapter in hints if chapter is None}
+    hints = {
+        (book_id, chapter)
+        for book_id, chapter in hints
+        if chapter is None or book_id not in book_hints
+    }
+
+    def in_hint(index: int) -> bool:
+        if not hints:
+            return True
+        book_id = str(rows[index]["book_id"])
+        chapter = str(rows[index]["chapter"] or "")
+        return any(
+            book_id == hinted_book
+            and (hinted_chapter is None or chapter == hinted_chapter)
+            for hinted_book, hinted_chapter in hints
+        )
+
+    selected: list[int] = []
+    selected_set: set[int] = set()
+
+    def add(index: int) -> None:
+        if index not in selected_set and len(selected) < limit:
+            selected.append(index)
+            selected_set.add(index)
+
+    for index in sorted(exact_matches, key=fused_rank.__getitem__):
+        add(index)
+
+    if hints:
+        hint_candidates: list[list[int]] = []
+        for book_id, chapter in sorted(
+            hints, key=lambda item: (item[0], item[1] or "")
+        ):
+            candidates = [
+                index
+                for index, row in enumerate(rows)
+                if str(row["book_id"]) == book_id
+                and (chapter is None or str(row["chapter"] or "") == chapter)
+            ]
+            ranked = sorted(
+                (
+                    index
+                    for index in candidates
+                    if not _is_navigation(str(rows[index]["text"]))
+                ),
+                key=dense_rank.__getitem__,
+            )
+            hint_candidates.append(ranked)
+
+        # Dense ranking is weak globally but much stronger once the question has
+        # identified the relevant work or story section.
+        per_hint = max(1, limit // len(hint_candidates))
+        for ranked in hint_candidates:
+            for index in ranked[:per_hint]:
+                add(index)
+        for ranked in hint_candidates:
+            for index in ranked[per_hint : per_hint + 1]:
+                add(index)
+
+    words = _tokens(question)
+    key_phrases: list[str] = []
+    for size in (3, 2):
+        for start in range(len(words) - size + 1):
+            phrase_words = words[start : start + size]
+            if not any(word not in LEXICAL_STOPWORDS for word in phrase_words):
+                continue
+            phrase = " ".join(phrase_words)
+            if phrase not in key_phrases:
+                key_phrases.append(phrase)
+    for phrase in key_phrases:
+        matches = [
+            index
+            for index, row in enumerate(rows)
+            if in_hint(index)
+            and f" {phrase} " in f" {_normalized_words(str(row['text']))} "
+        ]
+        for index in sorted(matches, key=fused_rank.__getitem__)[:1]:
+            add(index)
+
+    proper_phrases = re.findall(
+        r"\b(?:[A-Z][A-Za-z'’-]+\.?\s*){1,3}", question
+    )
+    proper_phrases.sort(key=lambda phrase: len(_tokens(phrase)), reverse=True)
+    question_starters = {"What", "Which", "Who", "Why", "Where", "How", "Compare"}
+    for phrase in proper_phrases:
+        phrase = phrase.strip()
+        if phrase in question_starters:
+            continue
+        normalized_phrase = _normalized_words(phrase)
+        if not normalized_phrase:
+            continue
+        matches = [
+            index
+            for index, row in enumerate(rows)
+            if in_hint(index)
+            and f" {normalized_phrase} " in f" {_normalized_words(str(row['text']))} "
+        ]
+        for index in sorted(matches, key=fused_rank.__getitem__)[:2]:
+            add(index)
+
+    if not hints:
+        for index in fused_order:
+            add(index)
+    return selected
 
 
 class RetrievalIndexError(RuntimeError):
@@ -255,11 +532,7 @@ def retrieve_passages(
 
     matrix = np.vstack(vectors)
     scores = matrix @ normalize(query_vector)
-    # Passage ID is the deterministic secondary key for equal scores.
-    ranked_indices = sorted(
-        range(len(rows)),
-        key=lambda index: (-float(scores[index]), str(rows[index]["passage_id"])),
-    )[:limit]
+    ranked_indices = _hybrid_ranking(query, rows, scores, limit)
     return [
         PassageEvidence(
             passage_id=str(rows[index]["passage_id"]),
