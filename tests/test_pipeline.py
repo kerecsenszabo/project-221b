@@ -87,7 +87,7 @@ def test_missing_citations_trigger_controlled_refusal() -> None:
     assert response.answer == INSUFFICIENT_ANSWER
     assert response.evidence == []
     assert response.trace.verification == "failed"
-    assert response.trace.fallback_used is True
+    assert response.trace.fallback_used is False
     assert "must cite" in response.limitations[0]
 
 

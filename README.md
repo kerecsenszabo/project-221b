@@ -86,9 +86,9 @@ the retrieved set. Missing, malformed or invented citations produce a controlled
 `insufficient_evidence` response. Answered responses contain one to three
 verified source passages.
 
-The generation model is loaded on demand for a single Ollama request and released
-immediately afterward, including when the request fails. It is not kept resident
-between questions, leaving memory available to other applications.
+Ollama keeps models loaded for up to five minutes after an inference request so
+nearby questions can reuse them. The benchmark applies the same keep-alive and
+explicitly unloads its generation and embedding models when the run finishes.
 
 Each request is recorded in `data/traces.sqlite3`, including the generation and
 embedding models, retrieved and cited passage IDs, verification outcome,

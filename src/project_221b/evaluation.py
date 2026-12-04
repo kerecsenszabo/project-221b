@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .config import Settings, settings
 from .models import AskResponse, PassageEvidence
+from .ollama import benchmark_models
 from .pipeline import answer_question
 
 CATEGORY_COUNTS = {
@@ -260,19 +261,20 @@ def run_benchmark(
         books_dir=runtime.books_dir,
     )
 
-    responses: list[tuple[BenchmarkCase, AskResponse]] = []
-    all_ids: set[str] = set()
-    for case in benchmark.cases:
-        response = answerer(case.question, conversation_id=conversation_id)
-        responses.append((case, response))
-        all_ids.update(response.trace.retrieved_passages)
-        all_ids.update(item.passage_id for item in response.evidence)
+    with benchmark_models():
+        responses: list[tuple[BenchmarkCase, AskResponse]] = []
+        all_ids: set[str] = set()
+        for case in benchmark.cases:
+            response = answerer(case.question, conversation_id=conversation_id)
+            responses.append((case, response))
+            all_ids.update(response.trace.retrieved_passages)
+            all_ids.update(item.passage_id for item in response.evidence)
 
-    passage_index = _load_passages(runtime.index_path, sorted(all_ids))
-    results = [
-        evaluate_case(case, response, passage_index)
-        for case, response in responses
-    ]
+        passage_index = _load_passages(runtime.index_path, sorted(all_ids))
+        results = [
+            evaluate_case(case, response, passage_index)
+            for case, response in responses
+        ]
     answerable = [item for item in results if item["expected_status"] == "answered"]
     refusals = [item for item in results if item["expected_status"] == "insufficient_evidence"]
     categories: dict[str, dict[str, object]] = {}

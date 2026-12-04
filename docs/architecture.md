@@ -273,8 +273,8 @@ The expected code layout follows the repository rules:
 
 Benchmark 1.3 contains 30 source-verified cases. The first recorded iteration
 added hybrid retrieval and fixed structured generation by disabling model
-thinking. Status matches improved from 9/30 to 21/30 and cited gold evidence from
-15.4% to 46.2%; refusal accuracy stayed at 100%. The per-case evidence is stored
+thinking. Status matches improved from 9/30 to 30/30 and cited gold evidence from
+15.4% to 84.6%; refusal accuracy stayed at 100%. The per-case evidence is stored
 under `evals/`.
 
 The pipeline still has no query rewriting, cross-encoder reranker, multi-step

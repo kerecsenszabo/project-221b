@@ -14,7 +14,7 @@ from .generation import GenerationError, generate_answer
 from .models import AskRequest, AskResponse, PassageEvidence, Trace
 from .retrieval import retrieve_passages
 from .tracing import record_trace
-from .verification import VerificationError, verify_answer
+from .verification import VerificationError, VerifiedAnswer, verify_answer
 
 RETRIEVAL_LIMIT = 5
 RETRIEVAL_METHOD = "dense_bm25_rrf_with_exact_hints"
@@ -32,6 +32,18 @@ def _elapsed_ms(started: float) -> int:
     return max(0, round((time.perf_counter() - started) * 1000))
 
 
+def _generate_and_verify(
+    question: str,
+    passages: Sequence[PassageEvidence],
+    generate: Generator,
+) -> tuple[VerifiedAnswer | None, GenerationError | VerificationError | None]:
+    try:
+        raw_answer = generate(question, passages)
+        return verify_answer(raw_answer, passages), None
+    except (GenerationError, VerificationError) as exc:
+        return None, exc
+
+
 def _refusal(
     *,
     request_id: str,
@@ -42,11 +54,12 @@ def _refusal(
     llm_used: bool = False,
     fallback_used: bool = False,
     verification: str = "skipped",
+    model: str | None = None,
     latency_ms: int,
 ) -> AskResponse:
     trace = Trace(
         request_id=request_id,
-        model=runtime.generation_model,
+        model=model or runtime.generation_model,
         embedding_model=runtime.embedding_model,
         llm_used=llm_used,
         fallback_used=fallback_used,
@@ -154,16 +167,25 @@ def answer_question(
         )
         return response
 
-    try:
-        raw_answer = generate(request.question, retrieved)
-    except GenerationError as exc:
+    verified, generation_error = _generate_and_verify(
+        request.question, retrieved, generate
+    )
+
+    if generation_error is not None:
+        is_verification_error = isinstance(generation_error, VerificationError)
         response = _refusal(
             request_id=request_id,
             answer=INSUFFICIENT_ANSWER,
-            limitation=f"Generation failed: {exc}",
+            limitation=(
+                f"Answer verification failed: {generation_error}. "
+                "The generated response was rejected."
+                if is_verification_error
+                else f"Generation failed: {generation_error}"
+            ),
             runtime=runtime,
             retrieved_ids=retrieved_ids,
             llm_used=True,
+            verification="failed" if is_verification_error else "skipped",
             latency_ms=_elapsed_ms(started),
         )
         _persist_trace(
@@ -174,30 +196,7 @@ def answer_question(
         )
         return response
 
-    try:
-        verified = verify_answer(raw_answer, retrieved)
-    except VerificationError as exc:
-        response = _refusal(
-            request_id=request_id,
-            answer=INSUFFICIENT_ANSWER,
-            limitation=(
-                f"Answer verification failed: {exc}. The generated response was "
-                "rejected."
-            ),
-            runtime=runtime,
-            retrieved_ids=retrieved_ids,
-            llm_used=True,
-            fallback_used=True,
-            verification="failed",
-            latency_ms=_elapsed_ms(started),
-        )
-        _persist_trace(
-            response,
-            question=request.question,
-            conversation_id=request.conversation_id,
-            trace_writer=trace_writer,
-        )
-        return response
+    assert verified is not None
 
     cited_ids = [passage.passage_id for passage in verified.evidence]
     if verified.insufficient_evidence:

@@ -22,6 +22,7 @@ class PassageEvidence(BaseModel):
     text: str
     source_url: str | None = None
     score: float | None = None
+    section_ordinal: int | None = None
 
 
 class Trace(BaseModel):

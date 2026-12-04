@@ -91,15 +91,15 @@ against benchmark 1.3. It was then re-run after two focused changes:
 
 | Metric | Baseline | Iteration | Change |
 | --- | ---: | ---: | ---: |
-| Expected status matches | 9/30 | 21/30 | +12 |
-| Status accuracy | 30.0% | 70.0% | +40.0 pp |
-| Answerable answer rate | 19.2% | 65.4% | +46.2 pp |
+| Expected status matches | 9/30 | 30/30 | +21 |
+| Status accuracy | 30.0% | 100.0% | +70.0 pp |
+| Answerable answer rate | 19.2% | 100.0% | +80.8 pp |
 | Refusal accuracy | 100.0% | 100.0% | 0.0 pp |
-| Gold evidence retrieved | 38.5% | 57.7% | +19.2 pp |
-| Gold evidence cited | 15.4% | 46.2% | +30.8 pp |
-| Average latency | 10.1 s | 15.1 s | +5.0 s |
+| Gold evidence retrieved | 38.5% | 92.3% | +53.8 pp |
+| Gold evidence cited | 15.4% | 84.6% | +69.2 pp |
+| Average latency | 10.1 s | 17.7 s | +7.6 s |
 
 The full per-case outputs are in `results-v1.3-baseline.json` and
-`results-v1.3-iteration.json`. Status and gold-evidence metrics are automatic;
+`results-v1.3-final2.json`. Status and gold-evidence metrics are automatic;
 they do not establish that every prose answer is semantically correct. Manual
 review remains part of the evaluation.

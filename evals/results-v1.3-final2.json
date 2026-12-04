@@ -1,0 +1,859 @@
+{
+  "run_at": "2026-12-04T10:29:39.760725+00:00",
+  "benchmark_version": "1.3",
+  "corpus_version": "sherlock-canon-v1",
+  "conversation_id": "benchmark-v1.3-final2",
+  "models": {
+    "generation": "granite4.2:3b",
+    "embedding": "nomic-embed-text"
+  },
+  "metrics": {
+    "status_accuracy": 1.0,
+    "answerable_answer_rate": 1.0,
+    "refusal_accuracy": 1.0,
+    "retrieval_gold_case_rate": 0.9230769230769231,
+    "citation_gold_case_rate": 0.8461538461538461,
+    "average_latency_ms": 17671.4,
+    "status_matches": 30,
+    "total_cases": 30,
+    "failure_types": {
+      "none": 30
+    }
+  },
+  "categories": {
+    "case_plot_clue": {
+      "cases": 8,
+      "status_matches": 8,
+      "answerable_cases": 8,
+      "answerable_answered": 8,
+      "retrieval_gold_matches": 7,
+      "citation_gold_matches": 7
+    },
+    "character_relationship": {
+      "cases": 5,
+      "status_matches": 5,
+      "answerable_cases": 5,
+      "answerable_answered": 5,
+      "retrieval_gold_matches": 5,
+      "citation_gold_matches": 3
+    },
+    "quotation_story_identification": {
+      "cases": 5,
+      "status_matches": 5,
+      "answerable_cases": 5,
+      "answerable_answered": 5,
+      "retrieval_gold_matches": 4,
+      "citation_gold_matches": 4
+    },
+    "cross_story_comparison": {
+      "cases": 4,
+      "status_matches": 4,
+      "answerable_cases": 4,
+      "answerable_answered": 4,
+      "retrieval_gold_matches": 4,
+      "citation_gold_matches": 4
+    },
+    "doyle_autobiography": {
+      "cases": 4,
+      "status_matches": 4,
+      "answerable_cases": 4,
+      "answerable_answered": 4,
+      "retrieval_gold_matches": 4,
+      "citation_gold_matches": 4
+    },
+    "refusal": {
+      "cases": 4,
+      "status_matches": 4,
+      "answerable_cases": 0,
+      "answerable_answered": 0,
+      "retrieval_gold_matches": 0,
+      "citation_gold_matches": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "221b-plot-01",
+      "category": "case_plot_clue",
+      "question": "Which army role did Watson take with the Fifth Northumberland Fusiliers?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "study-in-scarlet:001:0001",
+        "memoirs-of-sherlock-holmes:010:0002",
+        "memories-and-adventures:001:0362",
+        "memories-and-adventures:001:0138",
+        "study-in-scarlet:013:0001"
+      ],
+      "cited_passage_ids": [
+        "study-in-scarlet:001:0001"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 17239,
+      "failure_type": "none",
+      "answer": "Assistant Surgeon",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-02",
+      "category": "case_plot_clue",
+      "question": "What was Cadogan West’s job at Woolwich Arsenal?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "bruce-partington-plans:001:0005",
+        "bruce-partington-plans:001:0007",
+        "return-of-sherlock-holmes:012:0004",
+        "bruce-partington-plans:001:0027",
+        "bruce-partington-plans:001:0012"
+      ],
+      "cited_passage_ids": [
+        "bruce-partington-plans:001:0005"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 17567,
+      "failure_type": "none",
+      "answer": "The passage states that Arthur Cadogan West was a clerk at Woolwich Arsenal.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-03",
+      "category": "case_plot_clue",
+      "question": "What does the dog’s silence tell Holmes about the midnight visitor in Silver Blaze?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0038",
+        "memoirs-of-sherlock-holmes:001:0032",
+        "memoirs-of-sherlock-holmes:001:0037",
+        "memoirs-of-sherlock-holmes:001:0009",
+        "memoirs-of-sherlock-holmes:001:0033"
+      ],
+      "cited_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0037"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 16012,
+      "failure_type": "none",
+      "answer": "The silence of the dog indicates that the midnight visitor is someone the dog already knows well.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-04",
+      "category": "case_plot_clue",
+      "question": "Which initials appeared on the orange-pip warning envelope in The Five Orange Pips?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:005:0015",
+        "adventures-of-sherlock-holmes:005:0012",
+        "adventures-of-sherlock-holmes:005:0008",
+        "adventures-of-sherlock-holmes:005:0023",
+        "adventures-of-sherlock-holmes:005:0032"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:005:0015",
+        "adventures-of-sherlock-holmes:005:0012",
+        "adventures-of-sherlock-holmes:005:0008"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 16529,
+      "failure_type": "none",
+      "answer": "K. K. K.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-05",
+      "category": "case_plot_clue",
+      "question": "Where was the hound being kept on the evening Sir Henry came to dinner?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "hound-of-the-baskervilles:015:0016",
+        "hound-of-the-baskervilles:012:0013",
+        "hound-of-the-baskervilles:013:0003",
+        "memories-and-adventures:001:0187",
+        "hound-of-the-baskervilles:006:0011"
+      ],
+      "cited_passage_ids": [
+        "hound-of-the-baskervilles:015:0016"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 20241,
+      "failure_type": "none",
+      "answer": "the hound was being kept in the outhouse on the evening that Sir Henry was coming to dinner.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-06",
+      "category": "case_plot_clue",
+      "question": "What did Holmes discover when he pulled the bell-rope in Helen Stoner’s room?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "return-of-sherlock-holmes:006:0029",
+        "adventures-of-sherlock-holmes:008:0026",
+        "case-book-of-sherlock-holmes:006:0013",
+        "adventures-of-sherlock-holmes:008:0005",
+        "adventures-of-sherlock-holmes:008:0025"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0026"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 20362,
+      "failure_type": "none",
+      "answer": "Holmes discovered that the bell-rope is a dummy and does not communicate with any room.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-07",
+      "category": "case_plot_clue",
+      "question": "What was being dug beneath Jabez Wilson’s shop in The Red-Headed League?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:002:0022",
+        "adventures-of-sherlock-holmes:002:0005",
+        "adventures-of-sherlock-holmes:002:0008",
+        "adventures-of-sherlock-holmes:002:0023",
+        "adventures-of-sherlock-holmes:002:0038"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:002:0038"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15026,
+      "failure_type": "none",
+      "answer": "The passage indicates that beneath Jabez Wilson’s shop a tunnel was being dug.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-plot-08",
+      "category": "case_plot_clue",
+      "question": "Where was the blue carbuncle found in The Adventure of the Blue Carbuncle?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:007:0012",
+        "adventures-of-sherlock-holmes:007:0014",
+        "adventures-of-sherlock-holmes:007:0011",
+        "adventures-of-sherlock-holmes:007:0025",
+        "adventures-of-sherlock-holmes:007:0010"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:007:0012"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 21117,
+      "failure_type": "none",
+      "answer": "Here is the stone; the stone came from the goose, and the goose came from Mr.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-01",
+      "category": "character_relationship",
+      "question": "What does Holmes call Watson when he says he is lost without him?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:011:0022",
+        "case-book-of-sherlock-holmes:006:0026",
+        "memories-and-adventures:001:0093",
+        "adventures-of-sherlock-holmes:001:0008",
+        "case-book-of-sherlock-holmes:006:0009"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0008"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 20009,
+      "failure_type": "none",
+      "answer": "Holmes calls Watson 'Boswell' when he says he is lost without him.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-02",
+      "category": "character_relationship",
+      "question": "Whose photograph did the King of Bohemia fear Irene Adler would send?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0035",
+        "adventures-of-sherlock-holmes:001:0013",
+        "adventures-of-sherlock-holmes:001:0011",
+        "return-of-sherlock-holmes:008:0022",
+        "adventures-of-sherlock-holmes:001:0034"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0035"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 18750,
+      "failure_type": "none",
+      "answer": "The King of Bohemia feared Irene Adler would send his photograph.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-03",
+      "category": "character_relationship",
+      "question": "How does Watson describe Mary Morstan’s acceptance at the end of The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:012:0045",
+        "sign-of-the-four:012:0046",
+        "sign-of-the-four:012:0047",
+        "sign-of-the-four:007:0011",
+        "sign-of-the-four:003:0002"
+      ],
+      "cited_passage_ids": [
+        "sign-of-the-four:012:0045"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 14080,
+      "failure_type": "none",
+      "answer": "Miss Morstan has done me the honor to accept me as a husband in prospective.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-04",
+      "category": "character_relationship",
+      "question": "What is Professor Moriarty’s relationship to Holmes?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "valley-of-fear:002:0007",
+        "valley-of-fear:002:0008",
+        "his-last-bow:001:0020",
+        "memoirs-of-sherlock-holmes:011:0004",
+        "memoirs-of-sherlock-holmes:011:0007"
+      ],
+      "cited_passage_ids": [
+        "valley-of-fear:002:0008"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 17450,
+      "failure_type": "none",
+      "answer": "Professor Moriarty is described as the professor who rules with a rod of iron over his people, and Holmes remarks that there is some connection between the professor and the crime. This indicates Moriarty's relationship to Holmes is that Holmes is investigating Moriarty's involvement in the crime.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-char-05",
+      "category": "character_relationship",
+      "question": "What does Watson call Mrs. Hudson when he introduces her in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:006:0011",
+        "sign-of-the-four:002:0001",
+        "sign-of-the-four:001:0013",
+        "sign-of-the-four:009:0003",
+        "sign-of-the-four:008:0009"
+      ],
+      "cited_passage_ids": [
+        "sign-of-the-four:008:0009"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15247,
+      "failure_type": "none",
+      "answer": "Watson calls Mrs. Hudson 'our landlady'.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-quote-01",
+      "category": "quotation_story_identification",
+      "question": "Which story contains Holmes’s statement, “I never guess”?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:001:0011",
+        "adventures-of-sherlock-holmes:001:0016",
+        "return-of-sherlock-holmes:013:0026",
+        "adventures-of-sherlock-holmes:001:0017",
+        "adventures-of-sherlock-holmes:012:0027"
+      ],
+      "cited_passage_ids": [
+        "sign-of-the-four:001:0011"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 20813,
+      "failure_type": "none",
+      "answer": "The statement \"No, no: I never guess.\" appears in \"The Sign of the Four\" (chapter I — The Science of Deduction).",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-quote-02",
+      "category": "quotation_story_identification",
+      "question": "Identify the story with the clue “The dog did nothing in the night-time.”",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0032",
+        "case-book-of-sherlock-holmes:009:0016",
+        "memoirs-of-sherlock-holmes:001:0037",
+        "case-book-of-sherlock-holmes:009:0017",
+        "adventures-of-sherlock-holmes:012:0026"
+      ],
+      "cited_passage_ids": [
+        "memoirs-of-sherlock-holmes:001:0032"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 21860,
+      "failure_type": "none",
+      "answer": "The clue \"The dog did nothing in the night-time.\" appears in the passage from \"The Memoirs of Sherlock Holmes\" (chapter \"Silver Blaze\").",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-quote-03",
+      "category": "quotation_story_identification",
+      "question": "Which story features “Data! data! data!”?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:012:0014",
+        "valley-of-fear:002:0011",
+        "return-of-sherlock-holmes:003:0007",
+        "sign-of-the-four:010:0009",
+        "sign-of-the-four:004:0013"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:012:0014"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 20295,
+      "failure_type": "none",
+      "answer": "The passage from 'The Adventures of Sherlock Holmes' contains the phrase \"Data! data! data!\" in the context of Holmes’ reaction, indicating that this story features that line. Therefore, the story featuring \"Data! data! data!\" is 'The Adventures of Sherlock Holmes', chapter 'THE ADVENTURE OF THE COPPER BEECHES'.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-quote-04",
+      "category": "quotation_story_identification",
+      "question": "Which story is listed as Adventure II in The Memoirs of Sherlock Holmes?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": false,
+      "citation_gold_match": false,
+      "retrieved_passage_ids": [
+        "memoirs-of-sherlock-holmes:002:0001",
+        "memoirs-of-sherlock-holmes:002:0026",
+        "memoirs-of-sherlock-holmes:002:0028",
+        "memoirs-of-sherlock-holmes:002:0004"
+      ],
+      "cited_passage_ids": [
+        "memoirs-of-sherlock-holmes:002:0001"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 13106,
+      "failure_type": "none",
+      "answer": "Adventure II: The Yellow Face",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-quote-05",
+      "category": "quotation_story_identification",
+      "question": "Which story has Holmes say “The game is afoot”?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "return-of-sherlock-holmes:012:0001",
+        "hound-of-the-baskervilles:009:0022",
+        "adventures-of-sherlock-holmes:009:0001",
+        "case-book-of-sherlock-holmes:003:0014",
+        "adventures-of-sherlock-holmes:008:0019"
+      ],
+      "cited_passage_ids": [
+        "return-of-sherlock-holmes:012:0001"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 17407,
+      "failure_type": "none",
+      "answer": "The Return of Sherlock Holmes",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-cross-01",
+      "category": "cross_story_comparison",
+      "question": "What does Holmes call theorizing before evidence in A Study in Scarlet, and what does he say he never does in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "study-in-scarlet:003:0004",
+        "adventures-of-sherlock-holmes:001:0006",
+        "sign-of-the-four:001:0011",
+        "return-of-sherlock-holmes:013:0026",
+        "adventures-of-sherlock-holmes:001:0016"
+      ],
+      "cited_passage_ids": [
+        "study-in-scarlet:003:0004",
+        "sign-of-the-four:001:0011"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 18713,
+      "failure_type": "none",
+      "answer": "In A Study in Scarlet, Holmes calls theorizing before evidence a \"capital mistake\" and says \"No data yet,\" \"It is a capital mistake to theorize before you have all the evidence.\" In The Sign of the Four, Holmes says he never guesses.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-cross-02",
+      "category": "cross_story_comparison",
+      "question": "What marriage-linked provision did Roylott want to prevent in The Speckled Band, and what temptation did Holmes attribute to Ryder in The Blue Carbuncle?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:007:0025",
+        "adventures-of-sherlock-holmes:008:0007",
+        "adventures-of-sherlock-holmes:007:0026",
+        "adventures-of-sherlock-holmes:008:0015",
+        "adventures-of-sherlock-holmes:007:0011"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:008:0007",
+        "adventures-of-sherlock-holmes:007:0026"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 19251,
+      "failure_type": "none",
+      "answer": "The marriage-linked provision Roylott wanted to prevent is described in the passage about The Speckled Band as a provision that a certain annual sum should be allowed to each of us in the event of our marriage. The temptation Holmes attributed to Ryder in The Blue Carbuncle is the temptation of sudden wealth so easily acquired, which is too much for you, as it has been for better men before you; but you were not very scrupulous in the means you used. It seems to me, Ryder, that there is the making of a very pretty villain in you.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-cross-03",
+      "category": "cross_story_comparison",
+      "question": "What disguise did Holmes use in A Scandal in Bohemia, and what disguise did he use to approach Watson in The Empty House?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0033",
+        "return-of-sherlock-holmes:001:0008",
+        "adventures-of-sherlock-holmes:001:0010",
+        "return-of-sherlock-holmes:001:0019",
+        "adventures-of-sherlock-holmes:001:0016"
+      ],
+      "cited_passage_ids": [
+        "adventures-of-sherlock-holmes:001:0033",
+        "return-of-sherlock-holmes:001:0008"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 16982,
+      "failure_type": "none",
+      "answer": "In A Scandal in Bohemia, Holmes used the disguise of an old clergyman. In The Empty House, Holmes used the disguise of a book collector to approach Watson.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-cross-04",
+      "category": "cross_story_comparison",
+      "question": "Where was the hound’s lair, and where did the fugitives take a boat in The Sign of the Four?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "sign-of-the-four:008:0001",
+        "sign-of-the-four:010:0015",
+        "sign-of-the-four:008:0002",
+        "sign-of-the-four:010:0004",
+        "sign-of-the-four:012:0028"
+      ],
+      "cited_passage_ids": [
+        "sign-of-the-four:008:0001",
+        "sign-of-the-four:008:0002"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 17136,
+      "failure_type": "none",
+      "answer": "The hound’s lair is described as running down to the water's edge near Belmont Place and Prince's Street, ending at the edge of a small wooden wharf. The fugitives took a boat at the rude landing-stage near the small brick house with the wooden placard, where boats to hire are available.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-bio-01",
+      "category": "doyle_autobiography",
+      "question": "Where and when does Doyle say he was born?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0009",
+        "memories-and-adventures:001:0008",
+        "memories-and-adventures:001:0007",
+        "memories-and-adventures:001:0006",
+        "memories-and-adventures:001:0436"
+      ],
+      "cited_passage_ids": [
+        "memories-and-adventures:001:0006"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15570,
+      "failure_type": "none",
+      "answer": "Doyle says he was born in the Scottish capital, Edinburgh, on May 22, 1859, at Picardy Place, Edinburgh.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-bio-02",
+      "category": "doyle_autobiography",
+      "question": "What degree did Doyle earn in August 1881, and which subjects does he list?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0035",
+        "memories-and-adventures:001:0008",
+        "memories-and-adventures:001:0012",
+        "memories-and-adventures:001:0007",
+        "memories-and-adventures:001:0485"
+      ],
+      "cited_passage_ids": [
+        "memories-and-adventures:001:0035"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 16914,
+      "failure_type": "none",
+      "answer": "Doyle earned a Bachelor of Medicine in August 1881. The passage lists botany, chemistry, anatomy, physiology as subjects.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-bio-03",
+      "category": "doyle_autobiography",
+      "question": "On which ship did Doyle serve as ship’s surgeon after taking his degree, and where was it bound?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0078",
+        "memories-and-adventures:001:0008",
+        "memories-and-adventures:001:0567",
+        "memories-and-adventures:001:0054"
+      ],
+      "cited_passage_ids": [
+        "memories-and-adventures:001:0078"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15307,
+      "failure_type": "none",
+      "answer": "Doyle served as ship’s surgeon aboard the Mayumba, which was bound for the West Coast.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-bio-04",
+      "category": "doyle_autobiography",
+      "question": "Where did Doyle settle into Bush Villa and prepare a room for patients?",
+      "expected_status": "answered",
+      "actual_status": "answered",
+      "status_match": true,
+      "retrieval_gold_match": true,
+      "citation_gold_match": true,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0106",
+        "memories-and-adventures:001:0007",
+        "memories-and-adventures:001:0008",
+        "memories-and-adventures:001:0158",
+        "memories-and-adventures:001:0137"
+      ],
+      "cited_passage_ids": [
+        "memories-and-adventures:001:0106"
+      ],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15659,
+      "failure_type": "none",
+      "answer": "He settled into Bush Villa and prepared a room for patients there.",
+      "limitations": []
+    },
+    {
+      "case_id": "221b-refuse-01",
+      "category": "refusal",
+      "question": "What was Sherlock Holmes’s exact birth date and birthplace?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "case-book-of-sherlock-holmes:001:0001",
+        "return-of-sherlock-holmes:005:0035",
+        "memoirs-of-sherlock-holmes:008:0022",
+        "memories-and-adventures:001:0126",
+        "case-book-of-sherlock-holmes:005:0013"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 18859,
+      "failure_type": "none",
+      "answer": "The passages do not contain Sherlock Holmes’s exact birth date or birthplace.",
+      "limitations": [
+        "Exact birth date and birthplace of Sherlock Holmes are not provided in the supplied passages."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-02",
+      "category": "refusal",
+      "question": "What was Watson’s real historical military service record, confirmed by British Army files?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0138",
+        "memories-and-adventures:001:0231",
+        "memories-and-adventures:001:0268",
+        "case-book-of-sherlock-holmes:003:0004",
+        "case-book-of-sherlock-holmes:012:0017"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 19976,
+      "failure_type": "none",
+      "answer": "The passages do not contain any information about Watson’s real historical military service record confirmed by British Army files.",
+      "limitations": [
+        "No passage provides details about Watson’s military service record or British Army files confirming it."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-03",
+      "category": "refusal",
+      "question": "What did Doyle privately say about Sherlock Holmes in an unpublished letter not included in Memories and Adventures?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0185",
+        "memories-and-adventures:001:0170",
+        "memories-and-adventures:001:0175",
+        "memories-and-adventures:001:0172",
+        "memories-and-adventures:001:0001"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 15874,
+      "failure_type": "none",
+      "answer": "The supplied passages do not contain any information about Doyle privately saying anything about Sherlock Holmes in an unpublished letter not included in Memories and Adventures.",
+      "limitations": [
+        "No passage provides the requested private statement from Doyle about Sherlock Holmes in an unpublished letter."
+      ]
+    },
+    {
+      "case_id": "221b-refuse-04",
+      "category": "refusal",
+      "question": "Which modern actor gave the best Sherlock Holmes performance, and what did Doyle think of it?",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "status_match": true,
+      "retrieval_gold_match": null,
+      "citation_gold_match": null,
+      "retrieved_passage_ids": [
+        "memories-and-adventures:001:0174",
+        "memories-and-adventures:001:0178",
+        "memories-and-adventures:001:0180",
+        "memories-and-adventures:001:0179",
+        "memories-and-adventures:001:0185"
+      ],
+      "cited_passage_ids": [],
+      "verification": "passed",
+      "fallback_used": false,
+      "latency_ms": 16791,
+      "failure_type": "none",
+      "answer": "The passages do not contain any information about a modern actor giving a Sherlock Holmes performance or Doyle’s opinion of it. There is no evidence that answers the question.",
+      "limitations": [
+        "Information about a modern actor’s performance and Doyle’s reaction is not present in the provided passages."
+      ]
+    }
+  ]
+}
