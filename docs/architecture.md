@@ -2,9 +2,9 @@
 
 ## Status and objective
 
-This document describes the implemented baseline and its first evaluated
-iteration. The answer pipeline runs end to end and the benchmark is reproducible
-through `uv run project-221b-eval`.
+This document describes the implemented answer pipeline and three evaluated
+runs of benchmark 1.3. The pipeline runs end to end, and the benchmark is
+reproducible through `uv run project-221b-eval`.
 
 The application is a local, evidence-grounded retrieval and cited-answer pipeline.
 Its job is to answer a general reader's question from a fixed Sherlock Holmes
@@ -43,9 +43,9 @@ different model must not be presented as a run of the locked baseline.
 ```mermaid
 flowchart TD
     CLI[CLI entry point] --> Validate[Question validation]
-    Validate --> Retrieve[Dense retrieval]
+    Validate --> Retrieve[Hybrid dense and BM25 retrieval]
     Retrieve --> Index[(SQLite passage index)]
-    Retrieve --> Select[Context selection]
+    Retrieve --> Select[Ranked evidence selection]
     Select --> Generate[Cited answer generation]
     Generate --> Verify[Evidence verification]
     Verify --> Refuse[Refusal gate]
@@ -86,9 +86,11 @@ Validation enforces the local request boundary before any model call:
 
 - the question is non-empty, meaningful and within the configured length limit;
 - surrounding whitespace is removed;
-- obviously unsupported requests still receive a controlled refusal;
-- malformed input produces a useful error without running retrieval or
-  generation.
+- invalid question content is converted to a traced
+  `insufficient_evidence` response without running retrieval or generation;
+- missing CLI input or invalid CLI argument combinations are rejected by the
+  argument parser, while retrieval or model failures can exit with a useful CLI
+  error.
 
 Validation does not use model knowledge to broaden the corpus.
 
@@ -116,17 +118,20 @@ dimension, chunking parameters and build time. An index built with a different
 embedding model or corpus version must fail compatibility checks before serving
 traffic.
 
-### 4. Context selection
+### 4. Evidence selection
 
-The baseline retrieves the configured candidate set and supplies it to the local
-model. Each supplied record retains its stable ID, source title, chapter or story
-name, source type and original passage text. The prompt labels evidence from
-*Memories and Adventures* as Doyle's autobiography and all other supplied works
-as Sherlock Holmes fiction.
+The pipeline retrieves up to five ranked candidates and supplies them to the
+local model. Retrieval combines dense similarity with BM25 ranking and applies
+section and phrase hints. Each supplied record retains its stable ID, source
+title, chapter or story name, source type and passage text. The prompt labels
+evidence from *Memories and Adventures* as Doyle's autobiography and all other
+supplied works as Sherlock Holmes fiction. Generation can focus on relevant
+spans and answer candidates within those retrieved passages.
 
 The retrieved passage IDs, not model-produced references, are the canonical
-citation targets. The model may cite at most three of the five IDs. If retrieval
-returns no candidates, the request skips generation and enters the refusal path.
+citation targets. The model may cite one to three of the retrieved passages. If
+retrieval returns no candidates, the request skips generation and enters the
+refusal path.
 
 ### 5. Cited answer generation
 
@@ -144,7 +149,7 @@ from the selected passage records rather than trusted from generated text.
 Generation returns a candidate result. It is not returned to the reader until it
 passes verification.
 
-### 6. Evidence verification
+### 6. Evidence verification and refusal
 
 The application performs deterministic checks before accepting a generated
 answer:
@@ -157,25 +162,24 @@ answer:
 5. The evidence excerpt is a verbatim, bounded substring of the cited passage.
 6. Fiction and biography evidence are not conflated.
 7. The answer is non-empty and does not cite evidence that was not returned.
-8. Retrieval scores and the generation result provide enough evidence for the
-   answer; otherwise the result is converted to `insufficient_evidence`.
+8. The model's structured result may indicate insufficient evidence; that result
+   is returned as `insufficient_evidence`.
 
 Missing, malformed or invented citations fail closed. The verifier must never
 repair an invented ID by matching it to a nearby passage. A structural failure is
 a refusal, not an answered response.
 
-The baseline verification is intentionally narrower than full natural-language
-entailment. It proves citation provenance, metadata and excerpt validity, while
-the prompt and benchmark assess whether an answer is actually supported by the
-cited text. A stronger semantic support check belongs to a later iteration.
+These checks establish citation provenance, metadata and excerpt validity; they
+do not prove natural-language entailment. The model is prompted to use only the
+supplied evidence and can indicate when it is insufficient. Benchmark labels and
+manual review assess answer support; a deterministic semantic entailment check
+is not implemented.
 
-### 7. Refusal
-
-Refusal is a normal response path. It is selected when:
+Refusal is a normal response path. It occurs when:
 
 - the question fails validation;
 - retrieval returns no usable passage;
-- the evidence threshold is not met;
+- the model reports insufficient evidence;
 - the model is unavailable and no approved fallback exists;
 - generation returns malformed structure;
 - citations are missing, malformed, invented or outside the selected context;
@@ -189,7 +193,8 @@ and call it the locked baseline.
 
 ### 8. Tracing
 
-The application stores a trace for every accepted request in local SQLite. The
+The application stores a trace for each request that reaches a normal response
+path in local SQLite. The
 minimum trace record contains:
 
 - `request_id` and `conversation_id`;
@@ -222,10 +227,10 @@ sequenceDiagram
     V->>T: start trace
     V->>O: embed question with nomic-embed-text:latest
     O-->>V: query vector
-    V->>D: cosine-similarity retrieval
+    V->>D: read passages and stored vectors
+    V->>V: hybrid dense/BM25 ranking and hints
     D-->>V: ranked passages
-    V->>V: select 1-3 passages or refuse
-    V->>G: question + selected passages
+    V->>G: question + up to five passages
     G-->>V: candidate answer and cited passage IDs
     V->>D: resolve and verify evidence metadata
     alt valid evidence and answer
@@ -259,7 +264,7 @@ The expected code layout follows the repository rules:
 
 - `src/project_221b/ingest.py`: manifest validation, checksums, cleaning, chunking
   and index construction;
-- `src/project_221b/retrieval.py`: Ollama embeddings and cosine similarity;
+- `src/project_221b/retrieval.py`: Ollama embeddings, dense/BM25 ranking, and hints;
 - `src/project_221b/models.py`: request, evidence, response and trace contracts;
 - `src/project_221b/tracing.py`: SQLite trace persistence;
 - `src/project_221b/generation.py`: structured generation through local Ollama;
@@ -271,11 +276,19 @@ The expected code layout follows the repository rules:
 
 ## Evaluation and remaining constraints
 
-Benchmark 1.3 contains 30 source-verified cases. The first recorded iteration
-added hybrid retrieval and fixed structured generation by disabling model
-thinking. Status matches improved from 9/30 to 30/30 and cited gold evidence from
-15.4% to 84.6%; refusal accuracy stayed at 100%. The per-case evidence is stored
-under `evals/`.
+Benchmark 1.3 contains 30 source-verified cases. Three recorded runs show the
+effect of successive retrieval and generation changes:
+
+| Run | Configuration | Status matches | Gold evidence cited |
+| --- | --- | ---: | ---: |
+| 1: baseline | Dense retrieval and one-shot generation | 9/30 | 15.4% |
+| 2: hybrid | Hybrid dense/BM25 retrieval, section and phrase hints, and generation changes | 21/30 | 46.2% |
+| 3: focused context | Ordinal story metadata, local section fusion, focused spans and answer candidates | 30/30 | 84.6% |
+
+Refusal accuracy was 100% in all three runs. Average latency increased from
+10.1 seconds in Run 1 to 15.1 seconds in Run 2 and 17.7 seconds in Run 3. The
+full metrics and per-case results are in `evals/README.md` and the three
+`evals/benchmark-run-*.json` files.
 
 The pipeline still has no query rewriting, cross-encoder reranker, multi-step
 retrieval, web access or autonomous tools. The remaining limitation is that a

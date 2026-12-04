@@ -59,7 +59,7 @@ The benchmark validates the schema, work IDs and exact source quotations before
 calling the answer pipeline. Run it with:
 
 ```bash
-uv run project-221b-eval --output evals/benchmark-run-1-baseline.json
+uv run project-221b-eval --output evals/results-new-run.json
 ```
 
 The result file records each answer, citation and failure type. Aggregate metrics
@@ -109,4 +109,4 @@ focused evidence spans and answer candidates. These are three runs of benchmark
 
 Status and gold-evidence metrics are automatic; they do not establish that every
 prose answer is semantically correct. See
-`manual-review-v1.3.md` for the manual review of Run 3.
+`manual-review-run-3.md` for the manual review of Run 3.

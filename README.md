@@ -16,7 +16,8 @@ Implemented:
 - deterministic citation and answer validation with controlled refusal;
 - SQLite request traces containing model, evidence, verification and latency;
 - tests, a corpus/index audit and a reproducible 30-case benchmark;
-- a documented baseline and v1.3 iteration with before/after metrics.
+- three documented runs of benchmark 1.3, from the dense baseline through two
+  retrieval and generation iterations, with before/after metrics.
 
 ## Prerequisites
 
@@ -56,10 +57,10 @@ uv run project-221b "Who is Sherlock Holmes?"
 
 The human-readable response shows the answer, a **Sources** section with the
 work, chapter or story, stable passage ID and a verbatim excerpt, relevant
-limitations, and compact retrieval/model metadata. The complete prompt and trace
-are not printed in this mode.
+limitations, and compact retrieval/model metadata. The prompt and full structured
+response are not printed in this mode.
 
-For machine-readable output, including the complete structured trace:
+For machine-readable output, including the structured response and trace metadata:
 
 ```bash
 uv run project-221b --json "Who is Sherlock Holmes?"
@@ -87,8 +88,8 @@ the retrieved set. Missing, malformed or invented citations produce a controlled
 verified source passages.
 
 Ollama keeps models loaded for up to five minutes after an inference request so
-nearby questions can reuse them. The benchmark applies the same keep-alive and
-explicitly unloads its generation and embedding models when the run finishes.
+nearby questions can reuse them. The benchmark keeps models available during the
+run and then explicitly attempts to unload its generation and embedding models.
 
 Each request is recorded in `data/traces.sqlite3`, including the generation and
 embedding models, retrieved and cited passage IDs, verification outcome,
@@ -124,7 +125,7 @@ accuracy, whether gold evidence was retrieved and cited, and latency.
 
 ```bash
 uv run project-221b-eval \
-  --output evals/results-baseline.json
+  --output evals/results-new-run.json
 ```
 
 Benchmark labels, metrics and result files are documented in
