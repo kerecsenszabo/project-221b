@@ -106,7 +106,3 @@ focused evidence spans and answer candidates. These are three runs of benchmark
 1.3, not three benchmark versions. The full per-case outputs are
 `benchmark-run-1-baseline.json`, `benchmark-run-2-hybrid.json` and
 `benchmark-run-3-focused-context.json`.
-
-Status and gold-evidence metrics are automatic; they do not establish that every
-prose answer is semantically correct. See
-`manual-review-run-3.md` for the manual review of Run 3.
