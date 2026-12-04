@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import httpx
@@ -8,6 +9,7 @@ from project_221b.generation import (
     GenerationError,
     _answer_candidates,
     _candidate_retry_needed,
+    build_generation_prompt,
     generate_answer,
 )
 from project_221b.models import PassageEvidence
@@ -133,6 +135,29 @@ def test_direct_answer_candidates_extract_corpus_values() -> None:
     assert "Adventure II: The Yellow Face" in ordinal
     assert "our landlady" in role
     assert "K. K. K." in initials
+
+
+def test_generation_prompt_deduplicates_identical_direct_candidates() -> None:
+    first = _passage().model_copy(
+        update={
+            "passage_id": "sign-of-the-four:008:0001",
+            "book_id": "sign-of-the-four",
+            "title": "The Sign of the Four",
+            "text": 'Holmes said, "They have taken to a boat here."',
+        }
+    )
+    second = first.model_copy(update={"passage_id": "sign-of-the-four:008:0002"})
+
+    prompt = build_generation_prompt("Where did they take a boat?", [first, second])
+    _, context_text = prompt.split("\n\n", 1)
+    context = json.loads(context_text)
+
+    assert context["direct_answer_candidates"] == [
+        {
+            "passage_id": first.passage_id,
+            "value": "They have taken to a boat here.",
+        }
+    ]
 
 
 def test_candidate_retry_triggers_when_answer_omits_candidate() -> None:

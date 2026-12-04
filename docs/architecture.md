@@ -283,11 +283,11 @@ effect of successive retrieval and generation changes:
 | --- | --- | ---: | ---: |
 | 1: baseline | Dense retrieval and one-shot generation | 9/30 | 15.4% |
 | 2: hybrid | Hybrid dense/BM25 retrieval, section and phrase hints, and generation changes | 21/30 | 46.2% |
-| 3: focused context | Ordinal story metadata, local section fusion, focused spans and answer candidates | 30/30 | 84.6% |
+| 3: focused context | Ordinal story metadata, local section fusion, focused spans, answer candidates and candidate deduplication | 30/30 | 88.5% |
 
 Refusal accuracy was 100% in all three runs. Average latency increased from
-10.1 seconds in Run 1 to 15.1 seconds in Run 2 and 17.7 seconds in Run 3. The
-full metrics and per-case results are in `evals/README.md` and the three
+10.1 seconds in Run 1 to 15.1 seconds in Run 2, then fell to 13.2 seconds in Run
+3. The full metrics and per-case results are in `evals/README.md` and the three
 `evals/benchmark-run-*.json` files.
 
 The pipeline still has no query rewriting, cross-encoder reranker, multi-step

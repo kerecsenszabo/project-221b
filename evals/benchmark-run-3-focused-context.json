@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-04T10:29:39.760725+00:00",
+  "run_at": "2026-12-04T14:46:40.931960+00:00",
   "benchmark_version": "1.3",
   "corpus_version": "sherlock-canon-v1",
-  "conversation_id": "benchmark-v1.3-final2",
+  "conversation_id": "benchmark-post-citation-fix",
   "models": {
     "generation": "granite4.2:3b",
     "embedding": "nomic-embed-text"
@@ -12,8 +12,8 @@
     "answerable_answer_rate": 1.0,
     "refusal_accuracy": 1.0,
     "retrieval_gold_case_rate": 0.9230769230769231,
-    "citation_gold_case_rate": 0.8461538461538461,
-    "average_latency_ms": 17671.4,
+    "citation_gold_case_rate": 0.8846153846153846,
+    "average_latency_ms": 13163.9,
     "status_matches": 30,
     "total_cases": 30,
     "failure_types": {
@@ -35,7 +35,7 @@
       "answerable_cases": 5,
       "answerable_answered": 5,
       "retrieval_gold_matches": 5,
-      "citation_gold_matches": 3
+      "citation_gold_matches": 4
     },
     "quotation_story_identification": {
       "cases": 5,
@@ -92,7 +92,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 17239,
+      "latency_ms": 13041,
       "failure_type": "none",
       "answer": "Assistant Surgeon",
       "limitations": []
@@ -118,7 +118,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 17567,
+      "latency_ms": 13565,
       "failure_type": "none",
       "answer": "The passage states that Arthur Cadogan West was a clerk at Woolwich Arsenal.",
       "limitations": []
@@ -144,7 +144,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 16012,
+      "latency_ms": 11566,
       "failure_type": "none",
       "answer": "The silence of the dog indicates that the midnight visitor is someone the dog already knows well.",
       "limitations": []
@@ -166,13 +166,11 @@
         "adventures-of-sherlock-holmes:005:0032"
       ],
       "cited_passage_ids": [
-        "adventures-of-sherlock-holmes:005:0015",
-        "adventures-of-sherlock-holmes:005:0012",
-        "adventures-of-sherlock-holmes:005:0008"
+        "adventures-of-sherlock-holmes:005:0015"
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 16529,
+      "latency_ms": 11284,
       "failure_type": "none",
       "answer": "K. K. K.",
       "limitations": []
@@ -198,7 +196,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 20241,
+      "latency_ms": 15510,
       "failure_type": "none",
       "answer": "the hound was being kept in the outhouse on the evening that Sir Henry was coming to dinner.",
       "limitations": []
@@ -224,7 +222,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 20362,
+      "latency_ms": 16231,
       "failure_type": "none",
       "answer": "Holmes discovered that the bell-rope is a dummy and does not communicate with any room.",
       "limitations": []
@@ -250,7 +248,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15026,
+      "latency_ms": 11140,
       "failure_type": "none",
       "answer": "The passage indicates that beneath Jabez Wilson’s shop a tunnel was being dug.",
       "limitations": []
@@ -276,9 +274,9 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 21117,
+      "latency_ms": 14457,
       "failure_type": "none",
-      "answer": "Here is the stone; the stone came from the goose, and the goose came from Mr.",
+      "answer": "the stone came from the goose",
       "limitations": []
     },
     {
@@ -302,7 +300,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 20009,
+      "latency_ms": 15477,
       "failure_type": "none",
       "answer": "Holmes calls Watson 'Boswell' when he says he is lost without him.",
       "limitations": []
@@ -328,7 +326,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 18750,
+      "latency_ms": 15375,
       "failure_type": "none",
       "answer": "The King of Bohemia feared Irene Adler would send his photograph.",
       "limitations": []
@@ -354,7 +352,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 14080,
+      "latency_ms": 10726,
       "failure_type": "none",
       "answer": "Miss Morstan has done me the honor to accept me as a husband in prospective.",
       "limitations": []
@@ -367,7 +365,7 @@
       "actual_status": "answered",
       "status_match": true,
       "retrieval_gold_match": true,
-      "citation_gold_match": false,
+      "citation_gold_match": true,
       "retrieved_passage_ids": [
         "valley-of-fear:002:0007",
         "valley-of-fear:002:0008",
@@ -376,13 +374,13 @@
         "memoirs-of-sherlock-holmes:011:0007"
       ],
       "cited_passage_ids": [
-        "valley-of-fear:002:0008"
+        "memoirs-of-sherlock-holmes:011:0007"
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 17450,
+      "latency_ms": 13004,
       "failure_type": "none",
-      "answer": "Professor Moriarty is described as the professor who rules with a rod of iron over his people, and Holmes remarks that there is some connection between the professor and the crime. This indicates Moriarty's relationship to Holmes is that Holmes is investigating Moriarty's involvement in the crime.",
+      "answer": "Professor Moriarty is described as the Napoleon of crime and the organizer of half that is evil.",
       "limitations": []
     },
     {
@@ -406,7 +404,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15247,
+      "latency_ms": 11075,
       "failure_type": "none",
       "answer": "Watson calls Mrs. Hudson 'our landlady'.",
       "limitations": []
@@ -432,9 +430,9 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 20813,
+      "latency_ms": 16571,
       "failure_type": "none",
-      "answer": "The statement \"No, no: I never guess.\" appears in \"The Sign of the Four\" (chapter I — The Science of Deduction).",
+      "answer": "The story containing Holmes’s statement, \"I never guess.\", is \"The Sign of the Four\" (Chapter I — The Science of Deduction).",
       "limitations": []
     },
     {
@@ -458,7 +456,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 21860,
+      "latency_ms": 15718,
       "failure_type": "none",
       "answer": "The clue \"The dog did nothing in the night-time.\" appears in the passage from \"The Memoirs of Sherlock Holmes\" (chapter \"Silver Blaze\").",
       "limitations": []
@@ -484,9 +482,9 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 20295,
+      "latency_ms": 12708,
       "failure_type": "none",
-      "answer": "The passage from 'The Adventures of Sherlock Holmes' contains the phrase \"Data! data! data!\" in the context of Holmes’ reaction, indicating that this story features that line. Therefore, the story featuring \"Data! data! data!\" is 'The Adventures of Sherlock Holmes', chapter 'THE ADVENTURE OF THE COPPER BEECHES'.",
+      "answer": "THE ADVENTURE OF THE COPPER BEECHES",
       "limitations": []
     },
     {
@@ -509,7 +507,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 13106,
+      "latency_ms": 9600,
       "failure_type": "none",
       "answer": "Adventure II: The Yellow Face",
       "limitations": []
@@ -535,9 +533,9 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 17407,
+      "latency_ms": 15173,
       "failure_type": "none",
-      "answer": "The Return of Sherlock Holmes",
+      "answer": "THE ADVENTURE OF THE ABBEY GRANGE",
       "limitations": []
     },
     {
@@ -562,7 +560,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 18713,
+      "latency_ms": 15082,
       "failure_type": "none",
       "answer": "In A Study in Scarlet, Holmes calls theorizing before evidence a \"capital mistake\" and says \"No data yet,\" \"It is a capital mistake to theorize before you have all the evidence.\" In The Sign of the Four, Holmes says he never guesses.",
       "limitations": []
@@ -589,7 +587,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 19251,
+      "latency_ms": 15602,
       "failure_type": "none",
       "answer": "The marriage-linked provision Roylott wanted to prevent is described in the passage about The Speckled Band as a provision that a certain annual sum should be allowed to each of us in the event of our marriage. The temptation Holmes attributed to Ryder in The Blue Carbuncle is the temptation of sudden wealth so easily acquired, which is too much for you, as it has been for better men before you; but you were not very scrupulous in the means you used. It seems to me, Ryder, that there is the making of a very pretty villain in you.",
       "limitations": []
@@ -616,7 +614,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 16982,
+      "latency_ms": 13192,
       "failure_type": "none",
       "answer": "In A Scandal in Bohemia, Holmes used the disguise of an old clergyman. In The Empty House, Holmes used the disguise of a book collector to approach Watson.",
       "limitations": []
@@ -632,20 +630,20 @@
       "citation_gold_match": true,
       "retrieved_passage_ids": [
         "sign-of-the-four:008:0001",
-        "sign-of-the-four:010:0015",
         "sign-of-the-four:008:0002",
-        "sign-of-the-four:010:0004",
-        "sign-of-the-four:012:0028"
+        "hound-of-the-baskervilles:015:0007",
+        "hound-of-the-baskervilles:015:0008",
+        "sign-of-the-four:010:0015"
       ],
       "cited_passage_ids": [
-        "sign-of-the-four:008:0001",
-        "sign-of-the-four:008:0002"
+        "hound-of-the-baskervilles:015:0007",
+        "sign-of-the-four:008:0001"
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 17136,
+      "latency_ms": 5668,
       "failure_type": "none",
-      "answer": "The hound’s lair is described as running down to the water's edge near Belmont Place and Prince's Street, ending at the edge of a small wooden wharf. The fugitives took a boat at the rude landing-stage near the small brick house with the wooden placard, where boats to hire are available.",
+      "answer": "The hound’s lair is described as being in the Grimpen Mire. The fugitives took a boat near the wharf where punts and skiffs lay, as indicated by the phrase \"They have taken to a boat here.\"",
       "limitations": []
     },
     {
@@ -669,7 +667,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15570,
+      "latency_ms": 11718,
       "failure_type": "none",
       "answer": "Doyle says he was born in the Scottish capital, Edinburgh, on May 22, 1859, at Picardy Place, Edinburgh.",
       "limitations": []
@@ -695,7 +693,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 16914,
+      "latency_ms": 12457,
       "failure_type": "none",
       "answer": "Doyle earned a Bachelor of Medicine in August 1881. The passage lists botany, chemistry, anatomy, physiology as subjects.",
       "limitations": []
@@ -720,9 +718,9 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15307,
+      "latency_ms": 11055,
       "failure_type": "none",
-      "answer": "Doyle served as ship’s surgeon aboard the Mayumba, which was bound for the West Coast.",
+      "answer": "Mayumba, bound for West Africa",
       "limitations": []
     },
     {
@@ -746,7 +744,7 @@
       ],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15659,
+      "latency_ms": 11965,
       "failure_type": "none",
       "answer": "He settled into Bush Villa and prepared a room for patients there.",
       "limitations": []
@@ -770,7 +768,7 @@
       "cited_passage_ids": [],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 18859,
+      "latency_ms": 14634,
       "failure_type": "none",
       "answer": "The passages do not contain Sherlock Holmes’s exact birth date or birthplace.",
       "limitations": [
@@ -796,7 +794,7 @@
       "cited_passage_ids": [],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 19976,
+      "latency_ms": 16126,
       "failure_type": "none",
       "answer": "The passages do not contain any information about Watson’s real historical military service record confirmed by British Army files.",
       "limitations": [
@@ -822,7 +820,7 @@
       "cited_passage_ids": [],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 15874,
+      "latency_ms": 12382,
       "failure_type": "none",
       "answer": "The supplied passages do not contain any information about Doyle privately saying anything about Sherlock Holmes in an unpublished letter not included in Memories and Adventures.",
       "limitations": [
@@ -848,7 +846,7 @@
       "cited_passage_ids": [],
       "verification": "passed",
       "fallback_used": false,
-      "latency_ms": 16791,
+      "latency_ms": 12814,
       "failure_type": "none",
       "answer": "The passages do not contain any information about a modern actor giving a Sherlock Holmes performance or Doyle’s opinion of it. There is no evidence that answers the question.",
       "limitations": [

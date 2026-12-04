@@ -81,13 +81,15 @@ as an exact substring of the corresponding raw local source.
 ## Recorded runs and iteration
 
 The original dense-retrieval and one-shot generation pipeline was evaluated
-against benchmark 1.3. It was then re-run after two focused changes:
+against benchmark 1.3. It was then re-run after successive focused changes:
 
 - hybrid dense/BM25 retrieval, reciprocal-rank fusion, section hints and exact
   phrase matching;
 - generic JSON output with Ollama thinking disabled, which prevents the local
   `granite4.2:3b` model from returning empty structured answers or leaking its
   reasoning into the response.
+- deduplicating identical extracted answer candidates while retaining the first
+  ranked source, which prevents redundant citations from adjacent passages.
 
 | Metric | Run 1: baseline | Run 2: hybrid | Run 3: focused context |
 | --- | ---: | ---: | ---: |
@@ -96,13 +98,14 @@ against benchmark 1.3. It was then re-run after two focused changes:
 | Answerable answer rate | 19.2% | 65.4% | 100.0% |
 | Refusal accuracy | 100.0% | 100.0% | 100.0% |
 | Gold evidence retrieved | 38.5% | 57.7% | 92.3% |
-| Gold evidence cited | 15.4% | 46.2% | 84.6% |
-| Average latency | 10.1 s | 15.1 s | 17.7 s |
+| Gold evidence cited | 15.4% | 46.2% | 88.5% |
+| Average latency | 10.1 s | 15.1 s | 13.2 s |
 
 Run 1 is the original dense-retrieval baseline. Run 2 adds hybrid dense/BM25
 retrieval, reciprocal-rank fusion, section hints, exact phrase matching and
 generation changes. Run 3 adds ordinal story metadata, local section fusion,
-focused evidence spans and answer candidates. These are three runs of benchmark
-1.3, not three benchmark versions. The full per-case outputs are
+focused evidence spans, answer candidates and deduplicated candidate values.
+These are three runs of benchmark 1.3, not three benchmark versions. The full
+per-case outputs are
 `benchmark-run-1-baseline.json`, `benchmark-run-2-hybrid.json` and
 `benchmark-run-3-focused-context.json`.

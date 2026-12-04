@@ -17,7 +17,7 @@ Implemented:
 - SQLite request traces containing model, evidence, verification and latency;
 - tests, a corpus/index audit and a reproducible 30-case benchmark;
 - three documented runs of benchmark 1.3, from the dense baseline through two
-  retrieval and generation iterations, with before/after metrics.
+  focused retrieval and citation iterations, with before/after metrics.
 
 ## Prerequisites
 

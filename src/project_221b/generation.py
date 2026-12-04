@@ -203,6 +203,21 @@ def _answer_candidates(question: str, passage: PassageEvidence) -> list[str]:
     return list(dict.fromkeys(candidate for candidate in candidates if candidate))
 
 
+def _deduplicate_candidates(
+    candidates: Sequence[tuple[str, str]],
+) -> list[tuple[str, str]]:
+    """Keep the first ranked source for identical extracted answer values."""
+    seen: set[str] = set()
+    unique: list[tuple[str, str]] = []
+    for passage_id, value in candidates:
+        key = " ".join(value.casefold().split())
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append((passage_id, value))
+    return unique
+
+
 def build_generation_prompt(
     question: str, passages: Sequence[PassageEvidence]
 ) -> str:
@@ -220,12 +235,18 @@ def build_generation_prompt(
         }
         for passage in passages
     ]
+    direct_candidates = _deduplicate_candidates(
+        [
+            (record["passage_id"], candidate)
+            for record in passage_records
+            for candidate in record["answer_candidates"]
+        ]
+    )
     context = {
         "question": question,
         "direct_answer_candidates": [
-            {"passage_id": record["passage_id"], "value": candidate}
-            for record in passage_records
-            for candidate in record["answer_candidates"]
+            {"passage_id": passage_id, "value": candidate}
+            for passage_id, candidate in direct_candidates
         ],
         "passages": passage_records,
     }
@@ -338,11 +359,13 @@ def generate_answer(
     raw_output = _request_generation(
         model_name, build_generation_prompt(question, passages)
     )
-    candidates = [
-        (passage.passage_id, candidate)
-        for passage in passages
-        for candidate in _answer_candidates(question, passage)
-    ]
+    candidates = _deduplicate_candidates(
+        [
+            (passage.passage_id, candidate)
+            for passage in passages
+            for candidate in _answer_candidates(question, passage)
+        ]
+    )
     if _candidate_retry_needed(raw_output, candidates):
         try:
             raw_output = _request_generation(
