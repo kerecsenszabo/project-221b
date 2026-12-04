@@ -59,7 +59,7 @@ The benchmark validates the schema, work IDs and exact source quotations before
 calling the answer pipeline. Run it with:
 
 ```bash
-uv run project-221b-eval --output evals/results-baseline.json
+uv run project-221b-eval --output evals/benchmark-run-1-baseline.json
 ```
 
 The result file records each answer, citation and failure type. Aggregate metrics
@@ -78,7 +78,7 @@ Gold evidence matching normalizes line wrapping for index passages but preserves
 word order and punctuation. Label validation still checks every benchmark quote
 as an exact substring of the corresponding raw local source.
 
-## Baseline and iteration
+## Recorded runs and iteration
 
 The original dense-retrieval and one-shot generation pipeline was evaluated
 against benchmark 1.3. It was then re-run after two focused changes:
@@ -89,17 +89,24 @@ against benchmark 1.3. It was then re-run after two focused changes:
   `granite4.2:3b` model from returning empty structured answers or leaking its
   reasoning into the response.
 
-| Metric | Baseline | Iteration | Change |
+| Metric | Run 1: baseline | Run 2: hybrid | Run 3: focused context |
 | --- | ---: | ---: | ---: |
-| Expected status matches | 9/30 | 30/30 | +21 |
-| Status accuracy | 30.0% | 100.0% | +70.0 pp |
-| Answerable answer rate | 19.2% | 100.0% | +80.8 pp |
-| Refusal accuracy | 100.0% | 100.0% | 0.0 pp |
-| Gold evidence retrieved | 38.5% | 92.3% | +53.8 pp |
-| Gold evidence cited | 15.4% | 84.6% | +69.2 pp |
-| Average latency | 10.1 s | 17.7 s | +7.6 s |
+| Expected status matches | 9/30 | 21/30 | 30/30 |
+| Status accuracy | 30.0% | 70.0% | 100.0% |
+| Answerable answer rate | 19.2% | 65.4% | 100.0% |
+| Refusal accuracy | 100.0% | 100.0% | 100.0% |
+| Gold evidence retrieved | 38.5% | 57.7% | 92.3% |
+| Gold evidence cited | 15.4% | 46.2% | 84.6% |
+| Average latency | 10.1 s | 15.1 s | 17.7 s |
 
-The full per-case outputs are in `results-v1.3-baseline.json` and
-`results-v1.3-final2.json`. Status and gold-evidence metrics are automatic;
-they do not establish that every prose answer is semantically correct. Manual
-review remains part of the evaluation.
+Run 1 is the original dense-retrieval baseline. Run 2 adds hybrid dense/BM25
+retrieval, reciprocal-rank fusion, section hints, exact phrase matching and
+generation changes. Run 3 adds ordinal story metadata, local section fusion,
+focused evidence spans and answer candidates. These are three runs of benchmark
+1.3, not three benchmark versions. The full per-case outputs are
+`benchmark-run-1-baseline.json`, `benchmark-run-2-hybrid.json` and
+`benchmark-run-3-focused-context.json`.
+
+Status and gold-evidence metrics are automatic; they do not establish that every
+prose answer is semantically correct. See
+`manual-review-v1.3.md` for the manual review of Run 3.

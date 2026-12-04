@@ -1,6 +1,6 @@
 # Manual prose review: benchmark 1.3
 
-The automated run in `results-v1.3-final2.json` reported 30/30 expected
+The automated Run 3 in `benchmark-run-3-focused-context.json` reported 30/30 expected
 statuses. Every returned answer was then reviewed against its expected claim.
 Corrections made during that review were checked on the affected questions with
 the default `granite4.2:3b` model.

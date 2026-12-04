@@ -141,6 +141,6 @@ types of evidence distinct, cite stable passage IDs and refuse unsupported
 claims. Adaptations, fan theories and other external material are outside the
 corpus.
 
-See [docs/architecture.md](docs/architecture.md) for the planned answering
+See [docs/architecture.md](docs/architecture.md) for the implemented answering
 pipeline and [docs/corpus-audit.md](docs/corpus-audit.md) for the current index
 audit.
