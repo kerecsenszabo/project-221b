@@ -1,147 +1,78 @@
 # Project 221B
 
-A local, evidence-grounded knowledge engine for readers of Sherlock Holmes.
-Project 221B retrieves passages from a fixed collection of Arthur Conan Doyle
-texts and returns cited answers or `insufficient_evidence`.
+A local, evidence-grounded question-answering application for Sherlock Holmes
+readers. It answers only from a fixed corpus and cites the passages supporting
+each answer.
 
-## Current status
+## Problem
 
-Implemented:
+General-purpose language models can answer canon questions confidently without
+showing reliable evidence. Project 221B restricts answers to 17 checksum-pinned
+Project Gutenberg works: the Sherlock Holmes stories and Doyle's *Memories and
+Adventures*. The stories are labelled as fiction, the autobiography as
+non-fiction. Unsupported questions return `insufficient_evidence`.
 
-- checksum-verified Project Gutenberg ingestion;
-- cleaning, chapter/story-aware chunking and SQLite indexing;
-- local `nomic-embed-text` embeddings through Ollama;
-- hybrid dense and BM25 passage retrieval with book and section hints;
-- structured answer generation with `granite4.2:3b` through Ollama;
-- deterministic citation and answer validation with controlled refusal;
-- SQLite request traces containing model, evidence, verification and latency;
-- tests, a corpus/index audit and a reproducible 30-case benchmark;
-- three documented runs of benchmark 1.3, from the dense baseline through two
-  focused retrieval and citation iterations, with before/after metrics.
+## How it works
 
-## Prerequisites
+1. `data/corpus.json` defines the corpus, source URLs and SHA-256 checksums.
+2. Ingestion cleans each text, splits it by chapter or story and stores passages
+   and Ollama embeddings in SQLite.
+3. Hybrid dense and BM25 retrieval selects up to five passages.
+4. `granite4.2:3b` returns structured JSON with one to three passage IDs.
+5. Application code rejects missing, malformed or invented citations.
+6. Each request records its models, evidence, verification result and latency.
 
-- Python 3.12
-- [`uv`](https://docs.astral.sh/uv/)
-- [Ollama](https://ollama.com/) running locally
-- the `nomic-embed-text` embedding model
-- the `granite4.2:3b` generation model
+The model writes the answer. Retrieval, citation checks and refusal decisions are
+explicit application behavior. See [architecture](docs/architecture.md) for the
+component boundaries and request flow.
+
+## Quick start
+
+Requires Python 3.12, `uv`, and local Ollama.
 
 ```bash
 ollama pull nomic-embed-text
 ollama pull granite4.2:3b
 uv sync --locked
-```
-
-## Build the index
-
-Download and index the 17 works listed in `data/corpus.json`:
-
-```bash
 uv run project-221b-ingest
-```
-
-Or rebuild from existing checksum-verified files under `data/books/`:
-
-```bash
-uv run project-221b-ingest --skip-download
-```
-
-The generated index is written to `data/index/passages.sqlite3`.
-
-## Ask a cited question
-
-```bash
 uv run project-221b "Who is Sherlock Holmes?"
 ```
 
-The human-readable response shows the answer, a **Sources** section with the
-work, chapter or story, stable passage ID and a verbatim excerpt, relevant
-limitations, and compact retrieval/model metadata. The prompt and full structured
-response are not printed in this mode.
+Build from existing checksum-verified sources with
+`uv run project-221b-ingest --skip-download`.
 
-For machine-readable output, including the structured response and trace metadata:
+Other entry points:
 
 ```bash
 uv run project-221b --json "Who is Sherlock Holmes?"
-```
-
-Run the five built-in demo cases:
-
-```bash
 uv run project-221b --demo
-```
-
-The demo covers a factual canon question, a character question, a question about
-Doyle's autobiography, a cross-story question, and a safe refusal. Use
-`uv run project-221b --demo --json` for the structured form. The legacy
-`project-221b-ask` and `python -m project_221b` entry points remain available.
-
-```bash
-uv run project-221b-ask "Who is Sherlock Holmes?"
-```
-
-The pipeline validates the request, retrieves up to five ranked passages,
-asks the local model for structured JSON, and verifies every citation against
-the retrieved set. Missing, malformed or invented citations produce a controlled
-`insufficient_evidence` response. Answered responses contain one to three
-verified source passages.
-
-Ollama keeps models loaded for up to five minutes after an inference request so
-nearby questions can reuse them. The benchmark keeps models available during the
-run and then explicitly attempts to unload its generation and embedding models.
-
-Each request is recorded in `data/traces.sqlite3`, including the generation and
-embedding models, retrieved and cited passage IDs, verification outcome,
-fallback state and end-to-end latency.
-
-## Retrieve passages
-
-```bash
 uv run project-221b-retrieve "Where did Holmes first meet Watson?" -k 5
 ```
 
-Restrict retrieval to a work:
-
-```bash
-uv run project-221b-retrieve \
-  "What does Doyle say about his early life?" \
-  --book-id memories-and-adventures
-```
-
-## Verify
+## Verification and evaluation
 
 ```bash
 uv run --group dev ruff check src tests
 uv run --group dev pytest
 uv run python scripts/audit_index.py
+uv run project-221b-eval --output evals/results-new-run.json
 ```
 
-## Run the benchmark
+The benchmark has 30 source-verified cases across plot, character, quotation,
+cross-story, Doyle biography and refusal questions. Three recorded iterations
+show the improvement:
 
-The benchmark validates its exact local evidence before invoking the answering
-pipeline. It reports status accuracy, answerable-question answer rate, refusal
-accuracy, whether gold evidence was retrieved and cited, and latency.
+| Run | Status matches | Gold evidence cited | Average latency |
+| --- | ---: | ---: | ---: |
+| Baseline | 9/30 | 15.4% | 10.1 s |
+| Hybrid retrieval | 21/30 | 46.2% | 15.1 s |
+| Focused context | 30/30 | 88.5% | 13.2 s |
 
-```bash
-uv run project-221b-eval \
-  --output evals/results-new-run.json
-```
+Detailed labels, metrics and outputs are in [`evals/README.md`](evals/README.md).
 
-Benchmark labels, metrics and result files are documented in
-[`evals/README.md`](evals/README.md).
+## Scope
 
-## Corpus boundary
-
-`data/corpus.json` is the source of truth. It pins the 17 Project Gutenberg
-sources and their SHA-256 checksums: four Sherlock Holmes novels, four story
-collections, eight individual stories and Doyle's *Memories and Adventures*.
-
-The corpus mixes fiction and Doyle biography. Future answers must keep those
-types of evidence distinct, cite stable passage IDs and refuse unsupported
-claims. Adaptations, fan theories and other external material are outside the
-corpus.
-
-See [docs/architecture.md](docs/architecture.md) for the implemented answering
-pipeline and [docs/corpus-audit.md](docs/corpus-audit.md) for the current index
-audit.
+Adaptations, fan theories, interviews, unpublished material, web search and
+open-domain knowledge are outside the corpus. Answers must keep fictional and
+biographical evidence distinct. Deterministic verification proves citation
+provenance and response structure; the benchmark checks evidence relevance.
