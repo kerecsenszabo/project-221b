@@ -111,32 +111,3 @@ Submissions that do not include these conversation transcripts will not be consi
 Please do **not** use AI assistants in any way during the interview. We want to assess your technical skills, problem-solving abilities, and communication skills. Additionally, we want to evaluate your ability to clearly and concisely explain your thoughts.
 
 **Good luck, and see you on the other side!**
-
-## Implementation and measured iterations
-
-Project 221B is implemented as a local question-answering system over the fixed
-Sherlock Holmes corpus. It uses SQLite for passages, vectors and traces, Ollama
-with `nomic-embed-text` for retrieval and `granite4.2:3b` for generation, and
-application checks for citation validity and refusal. The default model is the
-only generation model used by the application.
-
-The 30-case benchmark in `evals/benchmark.json` has verified local-source
-evidence across all six requested categories. Run the same benchmark with:
-
-```bash
-uv run project-221b-eval --output evals/results.json
-```
-
-| Iteration | Change | Status matches | Answerable answer rate | Gold evidence retrieved | Gold evidence cited |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Baseline | Dense retrieval, full five-passage context, structured generation | 9/30 | 19.2% | 38.5% | 15.4% |
-| Iteration 1 | Hybrid dense/BM25 retrieval, section and phrase hints, thinking disabled | 21/30 | 65.4% | 57.7% | 46.2% |
-| Iteration 2 | Ordinal story metadata, local section fusion, focused spans and answer candidates | 30/30 | 100.0% | 92.3% | 84.6% |
-
-The improvement came from recovering the correct work or story section before
-generation and from disabling model reasoning output that caused empty structured
-answers. Focused evidence spans then kept the model on answer-bearing text while
-citation verification continued to reject unsupported passage IDs. The main
-tradeoff is latency: the full benchmark average rose from 10.1 seconds to 17.7
-seconds per case. The complete per-case outputs and the manual prose review are
-stored under `evals/`.
